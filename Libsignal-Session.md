@@ -1,6 +1,6 @@
 A libsignal session is established by first using a session record from a retrieved Bundle. This record would choose one preKey from the ones retrieved. For test purposes, it could also be generated on the fly locally.
 
-A session key is the result of a X3DH procedure described in detail in the [0](Whisper systems documentation), we will go into more detail in upcoming chapters. For now it is enough to know that the initial session key is used to bootstrap the double ratchet, where through applying KDFs, a root-key and a message-key chain are seeded so they may be advanced as the session progresses. A visual representation in that chapter will make things more clear.
+A session key is the result of a (X3DH)[https://signal.org/docs/specifications/x3dh/] procedure described in detail in the [0](Whisper systems documentation), we will go into more detail in upcoming chapters. For now it is enough to know that the initial session key is used to bootstrap the double ratchet, where through applying KDFs, a root-key and a message-key chain are seeded so they may be advanced as the session progresses. A visual representation in that chapter will make things more clear.
  
 [0]:https://signal.org/docs/specifications/x3dh/
 
