@@ -1,5 +1,9 @@
 A libsignal session is established by first using a session record from a retrieved Bundle. This record would choose one preKey from the ones retrieved. For test purposes, it could also be generated on the fly locally.
 
+A session key is the result of a X3DH procedure described in detail in the [0](Whisper systems documentation), we will go into more detail in upcoming chapters. For now it is enough to know that the initial session key is used to bootstrap the double ratchet, where through applying KDFs, a root-key and a message-key chain are seeded so they may be advanced as the session progresses. A visual representation in that chapter will make things more clear.
+ 
+[0]:https://signal.org/docs/specifications/x3dh/
+
 Before we go into programmatic details, a short description of the process:
 
 1. Assume a private local bundle exists
@@ -57,6 +61,6 @@ senderAddress = new SignalProtocolAddress(senderJid, senderRegistrationId)
 receiverSession = new libsignal.SessionCipher(receiverStore, SenderAddress)
 ```
 
-After which, the receiver decrypts the body of the first message, or messages if there were multiple "initial" messages from the sender, using receiverSession.decryptPreKeyWhisperMessage(body, 'binary'), which goes on to internally establish the session by executing X3DH on the key material embedded within the body.
+After which, the receiver decrypts the body of the first message, or messages if there were multiple "initial" messages from the sender using the initial sender-side chain key, using receiverSession.decryptPreKeyWhisperMessage(body, 'binary'), which goes on to internally establish the session by executing X3DH on the key material embedded within the body.
 
 Once both parties have their Session Key, which is anounced to both when the receiver replies to the sender, all other messages would be decrypted using receiverSession.decryptWhisperMessage.
