@@ -17,20 +17,20 @@ The initial session key is specified in the X3DH documentation which will be dis
 Programmatical psuedocode:
 
 ```
-Sender: retrieve public record from bundle                                                           
+Sender: retrieve public record from bundle
 receiverPublicBundle =  {
-          theirJid:                                                    
-          theirRegistrationId:               
-          theirIdentityKey: pubKey,                                            
-          theirSignedPreKey: {                                                     
-            keyId     : keyId,                                             
-            publicKey : pubKey,                                    
-            signature : signature                                          
-          },                                                                  
-          theirPreKey: {                                                           
-            keyId     : keyId,                                         
-            publicKey : pubKey                                 
-          }                                                                   
+          theirJid:
+          theirRegistrationId:
+          theirIdentityKey: pubKey,
+          theirSignedPreKey: {
+            keyId     : keyId,
+            publicKey : pubKey,
+            signature : signature
+          },
+          theirPreKey: {
+            keyId     : keyId,
+            publicKey : pubKey
+          }
         }
 ```
 
@@ -43,7 +43,7 @@ receiverAddress = new SignalProtocolAddress(receiverJid, receiverRegistrationId)
 SenderSession = new libsignal.SessionBuilder(SenderStore, receiverAddress).processPreKey(receiverPublicBundle)
 ```
 **From SenderSession, we now have the ability to call SessionCipher and use it to encrypt out initial PreKeyWhisperMessage:**
-                                                                     
+
 ```
 SenderSession.SessionCipher.encrypt(text)
 ```
