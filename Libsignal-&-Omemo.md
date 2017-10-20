@@ -18,7 +18,57 @@ Parties should also re-generate a new signed Prekey and republish the bundle on 
 In Omemo, The Identifier used while generating the IdentityKey is one's own JID.DeviceId, while deviceId translates into Libsignal's RegistrationId, otherwise these fields are left to the implementor or whichever framework libsignal is being integrated into.
                                                                                 
 Both the Identifier and the Registration Id are used in libsignal's store for key-value retrieval. In Omemo, they're used to identify users and devices.                                                        
-                                                               
+  
+Programmatically speaking, I please see this JSON formatted representation:                                                                              
+```                                                                          
+LibSignal Session Bundle:                                                    
+    {                                                                        
+    registrationId:                                                          
+    identityKey:                                                             
+    signedPreKey: {                                                          
+      keyId     :                                                            
+      publicKey :                                                            
+      signature :                                                            
+      },                                                                     
+    preKey: {                                                                
+      keyId     :                                                            
+      publicKey :                                                            
+      }                                                                      
+    }                                                                        
+```                                                                          
+
+```                        
+ Omemo PEP Bundle:          
+     {                      
+     deviceId:              
+     identityKey:           
+     signedPreKey: {        
+       keyId     :          
+       publicKey :          
+       signature :          
+       },                   
+     preKeys:               
+    }                       
+                            
+ where preKeys:             
+     {                      
+     keyId: {               
+       pubKey              
+       },                   
+     keyId: {               
+       pubKey              
+       },                   
+     keyId: {               
+       pubKey              
+       },                   
+     .                      
+     .                      
+     .                      
+     }                      
+ ```                        
+
+They Key information stored locally is complete, that is, it includes both the public and the private parts of a key, while the exported Omemo bundle only contains the public keys.
+                                                      
 [0]:https://xmpp.org/extensions/xep-0384.html                  
 [1]:https://signal.org/docs/specifications/doubleratchet/      
 [2]:https://en.wikipedia.org/wiki/OMEMO                                                                                                        
