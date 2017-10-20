@@ -22,6 +22,7 @@ used to identify users and devices.
  
 Programmatically speaking, I please see this JSON formatted representation:                                                                              
 **LibSignal Session Bundle:**
+
 ```                                                                                                                              
     {                                                                        
     registrationId:                                                          
