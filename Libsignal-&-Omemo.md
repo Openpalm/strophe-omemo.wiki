@@ -17,11 +17,12 @@ Parties should also re-generate a new signed Prekey and republish the bundle on 
 
 In Omemo, The Identifier used while generating the IdentityKey is one's own JID.DeviceId, while deviceId translates into Libsignal's RegistrationId, otherwise these fields are left to the implementor or whichever framework libsignal is being integrated into.
                                                                                 
-Both the Identifier and the Registration Id are used in libsignal's store for key-value retrieval. In Omemo, they're used to identify users and devices.                                                        
-  
+Both the Identifier and the Registration Id are used in libsignal's store for key-value retrieval. In Omemo, they're 
+used to identify users and devices.                                                        
+ 
 Programmatically speaking, I please see this JSON formatted representation:                                                                              
-```                                                                          
-LibSignal Session Bundle:                                                    
+**LibSignal Session Bundle:**
+```                                                                                                                              
     {                                                                        
     registrationId:                                                          
     identityKey:                                                             
@@ -37,8 +38,8 @@ LibSignal Session Bundle:
     }                                                                        
 ```                                                                          
 
-```                        
- Omemo PEP Bundle:          
+**Omemo PEP Bundle**
+```                                 
      {                      
      deviceId:              
      identityKey:           
