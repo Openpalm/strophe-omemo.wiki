@@ -1,5 +1,1 @@
-Welcome to the strophe-omemo wiki!
-
-# Test1
-
-# Test2
+Welcome to the strophe-omemo wiki. Here you will find details about Omemo, Libsignal and this Project's structure, implementation and usage. Please use the nav bar to the right to navigate.
