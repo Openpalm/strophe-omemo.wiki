@@ -1,0 +1,36 @@
+Omemo uses relies on a Libsignal session to encrypt a cipher text's             
+message key, where the message key is encrypted using a shared libsignal session
+using its derived chain keys that act as the second layer of message encryption 
+and provide forward secrecy. libsignal message keys get deleted on a per-message-read basis and
+are refreshed on message-reply basis as the session key gets *advnaced* according to
+the double ratchet specification.[1]                                            
+                                                                                
+Omemo prescribes XMPP message recipes that serve as the basis for its storage format
+as well as message exchange. Some book keeping information can be omitted       
+while still maintaining full functionality. In fact and in practice, some implementations
+omit certain pieces of information. [Richard/Lurch, citation needed]            
+                                                                                
+In order to allow the protocol to function, each party must generate a          
+*bundle* containing the following information:                                  
+                                                                                
+```                                                                             
+0. Registration Id (registrationId)                                             
+1. Identity Key (Identifier, keyPair)                                           
+2. Signed Key (keyPair, keyId, Signature)                                       
+3. Pre Key (keyPair, keyId)                                                     
+```                                                                             
+                                                                                
+Each Party generates 100 Pre Keys in order to publish them on a server to allow for
+sessions with multiple participants and devices. These keys are refreshed once  
+their count gets to <20, after which the bundle is republished.[0]              
+                                                                                
+Parties should also re-generate a new signed Prekey and republish the bundle on 
+a weekly basis.[3]                                                              
+
+In Omemo, The Identifier used while generating the IdentityKey is one's own JID.DeviceId, while deviceId translates into Libsignal's RegistrationId, otherwise these fields are left to the implementor or whichever framework libsignal is being integrated into.
+                                                                                
+Both the Identifier and the Registration Id are used in libsignal's store for purposes of
+and key-value retrieval.                                                        
+                                                                                
+[3]:https://www.youtube.com/watch?v=7WnwSovjYMs                                 
+                                                                                
