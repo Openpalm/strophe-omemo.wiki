@@ -40,7 +40,7 @@ Programmatically speaking, I please see this JSON formatted representation:
     }                                                                        
 ```                                                                          
 
-**Omemo PEP Bundle**
+**Omemo PEP Bundle** as JSON for clarity. XML in Omemo chapter.
 ```                                 
      {                      
      deviceId:  <-- Registration Id            
