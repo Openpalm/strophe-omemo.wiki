@@ -1,0 +1,62 @@
+A libsignal session is established by first using a session record from a retrieved Bundle. This record would choose one preKey from the ones retrieved. For test purposes, it could also be generated on the fly locally.
+
+Before we go into programmatic details, a short description of the process:
+
+1. Assume a private local bundle exists
+2. Assume a *public* remote bundle was retrieved from a PEP node.
+3. Extract session record from retrieved bundle
+4. Construct a local libsignal SessionBuilder and process their key information
+5. Use the resulting session cipher to encrypt a message and send it
+6. Recipient receives the libsignal message and decrypts it, completing session establishment.
+7. Double ratchet is ready to proceed.
+
+The first message that gets sent is a **PreKeyWhisperMessage** which includes the senders public key data, this includes the identity key and ephemeral key used, as well as the prekey Id of the recipient. Messages sent using the initial session cipher address object is constructed for the receiver is constructed from his bundle information.
+
+The initial session key is specified in the X3DH documentation which will be discussed in a later chapter.
+
+Programmatical psuedocode:
+
+```
+Sender: retrieve public record from bundle                                                           
+receiverPublicBundle =  {
+          theirJid:                                                    
+          theirRegistrationId:               
+          theirIdentityKey: pubKey,                                            
+          theirSignedPreKey: {                                                     
+            keyId     : keyId,                                             
+            publicKey : pubKey,                                    
+            signature : signature                                          
+          },                                                                  
+          theirPreKey: {                                                           
+            keyId     : keyId,                                         
+            publicKey : pubKey                                 
+          }                                                                   
+        }
+```
+
+**Sender Constructs Address Object:**
+```
+receiverAddress = new SignalProtocolAddress(receiverJid, receiverRegistrationId)
+```
+**Sender Instantiates Libsignal Object by calling SessionBuilder, proceeding to process the Record:**
+```
+SenderSession = new libsignal.SessionBuilder(SenderStore, receiverAddress).processPreKey(receiverPublicBundle)
+```
+**From SenderSession, we now have the ability to call SessionCipher and use it to encrypt out initial PreKeyWhisperMessage:**
+                                                                     
+```
+SenderSession.SessionCipher.encrypt(text)
+```
+
+The resulting object is a PreKeyWhisperMessage, which a body that includes all information needed to establish a Session on the receiver's end, it's the message.body that also gets sent to the receiver at the Omemo layer. In order to decrypt the first message, the receive must establish the session on their end via the followings steps:
+
+Instantiate a SessionCipher using the sender's address. This first requires a libsignal address object, followed by SessionCipher instantiation:
+
+```
+senderAddress = new SignalProtocolAddress(senderJid, senderRegistrationId)
+receiverSession = new libsignal.SessionCipher(receiverStore, SenderAddress)
+```
+
+After which, the receiver decrypts the body of the first message, or messages if there were multiple "initial" messages from the sender, using receiverSession.decryptPreKeyWhisperMessage(body, 'binary'), which goes on to internally establish the session by executing X3DH on the key material embedded within the body.
+
+Once both parties have their Session Key, which is anounced to both when the receiver replies to the sender, all other messages would be decrypted using receiverSession.decryptWhisperMessage.
