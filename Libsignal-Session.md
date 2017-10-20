@@ -18,7 +18,7 @@ The first message that gets sent is a **PreKeyWhisperMessage** which includes th
 
 The initial session key is specified in the X3DH documentation which will be discussed in a later chapter.
 
-Programmatical psuedocode:
+Psuedocode in JSON format for clarity:
 
 ```
 Sender: retrieve public record from bundle
