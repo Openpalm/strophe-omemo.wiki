@@ -20,7 +20,8 @@ In Omemo, The Identifier used while generating the IdentityKey is one's own JID.
 Both the Identifier and the Registration Id are used in libsignal's store for key-value retrieval. In Omemo, they're 
 used to identify users and devices.                                                        
  
-Programmatically speaking, I please see this JSON formatted representation:                                                                              
+Programmatically speaking, I please see this JSON formatted representation:     
+                                                                         
 **LibSignal Session Bundle:**
 
 ```                                                                                                                              
@@ -42,7 +43,7 @@ Programmatically speaking, I please see this JSON formatted representation:
 **Omemo PEP Bundle**
 ```                                 
      {                      
-     deviceId:              
+     deviceId:  <-- Registration Id            
      identityKey:           
      signedPreKey: {        
        keyId     :          
@@ -69,7 +70,9 @@ Programmatically speaking, I please see this JSON formatted representation:
      }                      
  ```                        
 
-They Key information stored locally is complete, that is, it includes both the public and the private parts of a key, while the exported Omemo bundle only contains the public keys.
+They Key information stored locally is complete, that is, it includes both the public and the private parts of a key, while the exported Omemo bundle only contains the public keys. The store Interface will shed further light on how this is done.
+
+Moreover, the JSON outputted by the store is used to construct the XML needed for Strophe's XMPP stanzas. 
                                                       
 [0]:https://xmpp.org/extensions/xep-0384.html                  
 [1]:https://signal.org/docs/specifications/doubleratchet/      
