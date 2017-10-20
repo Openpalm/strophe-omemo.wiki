@@ -23,6 +23,9 @@ In Omemo, The Identifier used while generating the IdentityKey is one's own JID.
                                                                                 
 Both the Identifier and the Registration Id are used in libsignal's store for purposes of
 and key-value retrieval.                                                        
-                                                                                
+                                                               
+[0]:https://xmpp.org/extensions/xep-0384.html                  
+[1]:https://signal.org/docs/specifications/doubleratchet/      
+[2]:https://en.wikipedia.org/wiki/OMEMO                                                                                                        
 [3]:https://www.youtube.com/watch?v=7WnwSovjYMs                                 
                                                                                 
