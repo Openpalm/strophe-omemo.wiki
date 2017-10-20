@@ -1,14 +1,6 @@
-Omemo uses relies on a Libsignal session to encrypt a cipher text's             
-message key, where the message key is encrypted using a shared libsignal session
-using its derived chain keys that act as the second layer of message encryption 
-and provide forward secrecy. libsignal message keys get deleted on a per-message-read basis and
-are refreshed on message-reply basis as the session key gets *advnaced* according to
-the double ratchet specification.[1]                                            
+Omemo uses relies on a Libsignal session to encrypt a cipher text's message key, where the message key is encrypted using a shared libsignal session using its derived chain keys that act as the second layer of message encryption and provide forward secrecy. libsignal message keys get deleted on a per-message-read basis and are refreshed on message reply basis as the session key gets *advnaced* according to the double ratchet specification.[1]                                            
                                                                                 
-Omemo prescribes XMPP message recipes that serve as the basis for its storage format
-as well as message exchange. Some book keeping information can be omitted       
-while still maintaining full functionality. In fact and in practice, some implementations
-omit certain pieces of information. [Richard/Lurch, citation needed]            
+Omemo prescribes XMPP message recipes that serve as the basis for its storage format as well as message exchange. Some book keeping information can be omitted while still maintaining full functionality. In fact and in practice, some implementations omit certain pieces of information. [Richard/Lurch, citation needed]            
                                                                                 
 In order to allow the protocol to function, each party must generate a          
 *bundle* containing the following information:                                  
