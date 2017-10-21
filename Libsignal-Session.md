@@ -63,6 +63,7 @@ Instantiate a SessionCipher using the sender's address. This first requires a li
 senderAddress = new SignalProtocolAddress(senderJid, senderRegistrationId)
 receiverSession = new libsignal.SessionCipher(receiverStore, SenderAddress)
 MsgArrayBuffer = receiverSession.decryptPreKeyWhisperMessage(body, 'binary')
+Print(bufferToString(MsgArrayBuffer))
 ```
 
 After which, the receiver decrypts the body of the first message, or messages if there were multiple "initial" messages from the sender, this is done with little interaction from the user as the library takes care of this step internally, using receiverSession.decryptPreKeyWhisperMessage(body, 'binary') goes on to internally establish the session by executing X3DH on the key material embedded within the body, thus finalizing session establishment.
