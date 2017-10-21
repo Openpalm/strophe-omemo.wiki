@@ -64,8 +64,9 @@ senderAddress = new SignalProtocolAddress(senderJid, senderRegistrationId)
 receiverSession = new libsignal.SessionCipher(receiverStore, SenderAddress)
 ```
 
-After which, the receiver decrypts the body of the first message, or messages if there were multiple "initial" messages from the sender using the initial sender-side chain, using receiverSession.decryptPreKeyWhisperMessage(body, 'binary'), which goes on to internally establish the session by executing X3DH on the key material embedded within the body.
+After which, the receiver decrypts the body of the first message, or messages if there were multiple "initial" messages from the sender, this is done with little interaction from the user as the library takes care of this step internally, using receiverSession.decryptPreKeyWhisperMessage(body, 'binary') goes on to internally establish the session by executing X3DH on the key material embedded within the body, thus finalizing session establishment.
 
-Once both parties have their Session Key, which is determined by both when the receiver replies to the sender, all other messages would be decrypted using receiverSession.decryptWhisperMessage.
+Once both parties have their Session Key, all other messages would be decrypted using 
+**receiverSession.decryptWhisperMessage** and **senderSession.decryptWhisperMessage**.
 
-Baring book keeping considerations such as key store security and session-restoration that require serialization, this concludes session creation and message exchange. More in depth details will be given in the Usage chapter.
+Baring book keeping considerations such as key store security and session-restoration that require serialization, this concludes session creation and initial message exchange.
