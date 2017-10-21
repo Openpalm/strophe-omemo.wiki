@@ -7,7 +7,7 @@ Omemo wraps around libsignal and utilizes its forward secrecy attribute. In a se
 
 Furthermore, Omemo is XMPP specific, as in, it specifies XML to send messages over XMPP.
 
-While libsignal allows all this, the creators of Omemo specify this and enshrine it as a XEP.
+While libsignal allows all this, the creators of Omemo specify this and enshrine it as a XEP. Libsignal is primarily a forward secrecy protocol, while Omemo adds Authenticated payloads.
 
 To reiterate and make clear, functionally, Omemo's main contribution is encrypting a message using AES-GCM with a symmetric key, which introduces authentication to messages sent using libsignal, as libsignal on its own is a double ratchet that focuses on forward secrecy. This makes Omemo a protocol that offers Authenticated Forward Secrecy.
 
