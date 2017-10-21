@@ -21,7 +21,7 @@ The initial session key is specified in the X3DH documentation which will be dis
 Psuedocode in JSON format for clarity:
 
 ```
-Sender: retrieve public record from bundle
+Sender: retrieve public record from a stored bundle (retrieved over XMPP or otherwise)
 receiverPublicBundle =  {
           theirJid:
           theirRegistrationId:
