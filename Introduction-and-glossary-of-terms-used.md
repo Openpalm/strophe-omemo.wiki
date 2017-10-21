@@ -12,6 +12,7 @@ accepted as XEP-0384 in December 2016.[2]
 In this document we will present the project and explain how Omemo integrates with libsignal to achieve authenticated forward secrecy.
 
 Glossary of terms used:
+```
 +--------------------------+------------------------------------------------------------------------------------+
 |          Term            |                                     Definition                                     |
 +--------------------------+------------------------------------------------------------------------------------+
@@ -28,7 +29,7 @@ Glossary of terms used:
 | Bundle                   | a record containing keys                                                           |
 | Public Bundle            | a record containing the public parts of keys                                       |
 +--------------------------+------------------------------------------------------------------------------------+
-
+```
 IdentityKey/Identity Key                                                                                 
 [0]:https://xmpp.org/extensions/xep-0384.html                                   
 [1]:https://signal.org/docs/specifications/doubleratchet/                       
