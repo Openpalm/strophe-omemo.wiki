@@ -57,11 +57,12 @@ SenderSession.SessionCipher.encrypt(text)
 
 The resulting object is a PreKeyWhisperMessage, which a body that includes all information needed to establish a Session on the receiver's end, it's the message.body that also gets sent to the receiver at the Omemo layer. In order to decrypt the first message, the receive must establish the session on their end via the followings steps:
 
-Instantiate a SessionCipher using the sender's address. This first requires a libsignal address object, followed by SessionCipher instantiation:
+Instantiate a SessionCipher using the sender's address. This first requires a libsignal address object, followed by SessionCipher instantiation: (note: Libsignal code is Promise based. Proper use of the functions is exemplified in the Usage Chapter)
 
 ```
 senderAddress = new SignalProtocolAddress(senderJid, senderRegistrationId)
 receiverSession = new libsignal.SessionCipher(receiverStore, SenderAddress)
+MsgArrayBuffer = receiverSession.decryptPreKeyWhisperMessage(body, 'binary')
 ```
 
 After which, the receiver decrypts the body of the first message, or messages if there were multiple "initial" messages from the sender, this is done with little interaction from the user as the library takes care of this step internally, using receiverSession.decryptPreKeyWhisperMessage(body, 'binary') goes on to internally establish the session by executing X3DH on the key material embedded within the body, thus finalizing session establishment.
