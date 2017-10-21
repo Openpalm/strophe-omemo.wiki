@@ -32,7 +32,7 @@ Glossary of terms used:
 | Public Bundle            | a record containing the public parts of keys                                       |
 +--------------------------+------------------------------------------------------------------------------------+
 ```
-IdentityKey/Identity Key                                                                                 
+
 [0]:https://xmpp.org/extensions/xep-0384.html                                   
 [1]:https://signal.org/docs/specifications/doubleratchet/                       
 [2]:https://en.wikipedia.org/wiki/OMEMO                                         
