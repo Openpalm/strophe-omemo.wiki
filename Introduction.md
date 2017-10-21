@@ -1,6 +1,5 @@
                                                                                
-This repository contains an implementation of the OMEMO XMPP protocol as a Strophe plugin using the      
-Libsignal library, in accordance with version 0.2 2017-06-02 of XEP-0384.[0]          
+This repository contains an implementation of the OMEMO XMPP protocol as a Strophe plugin using the Libsignal library, in accordance with version 0.2 2017-06-02 of XEP-0384.[0]          
                                                                                 
 The Libsignal protocol was created by Moxie Marlinspike and Trevor Perrin       
 at Open Whisper Systems in order to improve upon existing secure communication  
