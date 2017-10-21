@@ -11,7 +11,7 @@ accepted as XEP-0384 in December 2016.[2]
 
 In this document we will present the project and explain how Omemo integrates with libsignal to achieve authenticated forward secrecy.
 
-Glossary of terms used:
+### Glossary of terms used:
 ```
 +--------------------------+------------------------------------------------------------------------------------+
 |          Term            |                                     Definition                                     |
