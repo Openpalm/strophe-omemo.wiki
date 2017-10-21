@@ -22,11 +22,13 @@ Glossary of terms used:
 | Signature                | XEdDSA output, SHA256 digest of a signing procedure using the above keys           |
 | PreKey                   | a 33/32 byte priv/pub curve25519-donna keyPair                                     |
 | Ephemeral Key            | A randomly generated curve25519-donna keyPair used in X3DH                         |
+| KeyId/ Key ID            | an integer identifying a key within the store or bundle                            |
 | RegistrationId           | Registration ID required by Libsignal, an integer.                                 |
 | DeviceID                 | Device ID as specified in XEP 0384                                                 |
 | JID                      | Jabber Identifier                                                                  |
 | A || B                   | a concatenation of byte sequences A and B.                                         |
-| Bundle                   | a record containing keys                                                           |
+| Store                    | a JSON object which is used to store and retrieve keys in libsignal                |
+| Bundle                   | a record containing keys, either the store itself or specific selection of keys    |
 | Public Bundle            | a record containing the public parts of keys                                       |
 +--------------------------+------------------------------------------------------------------------------------+
 ```
