@@ -17,7 +17,10 @@ Omemo's interaction with an XMPP capable server are yet to implemented pending a
 
 Below are Omemo's Message formats with annotations to each one. 
 
-Publishing a bundle to an XMPP server, this should be the first step performed after a Bundle is created. This step is followed by announcing support by adding an own device Id to the devices namespace.
+The first step is publishing a bundle to an XMPP server, this step is followed by announcing support by adding an own device Id to the devices namespace.
+
+Furthermore, we assume that users are subscribed to each other, this is needed for updates/discovery events.
+
 ```
 <iq from='juliet@capulet.lit' type='set' id='announce2'>
   <pubsub xmlns='http://jabber.org/protocol/pubsub'> <-- XMPP pubsub verb
@@ -84,4 +87,68 @@ Adding a device to an existing list is similar to the above code, we merely re-p
     </publish>
   </pubsub>
 </iq>
+```
+
+Discovering support is a broadcast issued by users to their subscribed participants/friendslist.
+
+```
+<message from='juliet@capulet.lit'
+         to='romeo@montague.lit'
+         type='headline'
+         id='update_01'>
+  <event xmlns='http://jabber.org/protocol/pubsub#event'>
+    <items node='eu.siacs.conversations.axolotl.devicelist'>
+      <item>
+        <list xmlns='eu.siacs.conversations.axolotl'>
+          <device id='12345' />
+          <device id='31415' /> <-- Juliet lets Romeo know she is Omemo capable, and/or she added a device.
+        </list>
+      </item>
+    </items>
+  </event>
+</message>
+```
+In order to Romeo to establish a Session with Juliet, he must fetch her bundle and extract a *public bundle* record to instantiate libsignal with, we only show the XMPP request here:
+
+```
+<iq type='get'
+    from='romeo@montague.lit'
+    to='juliet@capulet.lit'
+    id='fetch1'>
+  <pubsub xmlns='http://jabber.org/protocol/pubsub'>
+    <items node='eu.siacs.conversations.axolotl.bundles:31415'/> <-- retrieves specific device bundle
+  </pubsub>
+</iq>
+```
+
+In order to send a message, Romeo goes through the steps described above, and compiles the following XML:
+
+NOTE: Please pay attention to the 5th line as it specifies that this message is a prekey message with <key prekey="true", this lets Juliet know which libsignal decrypt function to use in order to decrypt the message.
+
+```
+<message to='juliet@capulet.lit' from='romeo@montague.lit' id='send1'>
+  <encrypted xmlns='eu.siacs.conversations.axolotl'>
+    <header sid='27183'>
+      <key rid='31415'>BASE64ENCODED...</key> <-- AES-GCM Key, assumes an established session
+      <key prekey="true" rid='12321'>BASE64ENCODED...</key> <-- Establishing a session with a different device Juliet may have on her list and is tagged as active.
+      <!-- ... -->
+      <iv>BASE64ENCODED...</iv> <-- IV used with GCM
+    </header>
+    <payload>BASE64ENCODED</payload> <-- The encrypted message
+  </encrypted>
+  <store xmlns='urn:xmpp:hints'/>
+</message>
+```
+
+Romeo might want to send a file, an image, a heartbeat, or instantiate the session on different devices that Alice my have online, after establishing a session on only one. These messages are similar to the above, but lack a <payload>.
+
+```
+<encrypted xmlns='eu.siacs.conversations.axolotl'>
+  <header sid='27183'>
+    <key rid='31415'>BASE64ENCODED...</key> 
+    <key prekey="true" rid='12321'>BASE64ENCODED...</key>
+    <!-- ... -->
+    <iv>BASE64ENCODED...</iv>
+  </header>
+</encrypted>
 ```
