@@ -33,7 +33,7 @@ Publishing a bundle to an XMPP server, this should be the first step performed a
           <identityKey>
             BASE64ENCODED...
           </identityKey>
-          **<prekeys>**
+          <prekeys>
             <preKeyPublic preKeyId='1'>
               BASE64ENCODED...
             </preKeyPublic>
