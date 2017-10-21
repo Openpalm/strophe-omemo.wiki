@@ -20,8 +20,9 @@ The initial session key is specified in the X3DH documentation which will be dis
 
 Psuedocode in JSON format for clarity:
 
+**Sender retrieves public record from a stored bundle (retrieved over XMPP or otherwise)**
+This could be an Omemo bundle from a PEP, in which case a single PreKey has to be chosen by whatever function is used to construct this *PreKey* public bundle.
 ```
-Sender: retrieve public record from a stored bundle (retrieved over XMPP or otherwise)
 receiverPublicBundle =  {
           theirJid:
           theirRegistrationId:
