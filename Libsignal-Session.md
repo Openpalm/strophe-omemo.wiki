@@ -47,6 +47,8 @@ receiverAddress = new SignalProtocolAddress(receiverJid, receiverRegistrationId)
 ```
 SenderSession = new libsignal.SessionBuilder(SenderStore, receiverAddress).processPreKey(receiverPublicBundle)
 ```
+SenderStore is a local store populated with the Sender's own key. It's used to retrieve the sender's Identity and Signed Keys in order to perform an initial X3DH step that primes the process.
+
 **From SenderSession, we now have the ability to call SessionCipher and use it to encrypt out initial PreKeyWhisperMessage:**
 
 ```
