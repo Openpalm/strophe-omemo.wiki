@@ -1,11 +1,11 @@
 Omemo wraps around libsignal and utilizes its forward secrecy attribute. On top of libsignal, Omemo specifies the following functional requirements:
 
 ## Functional Requirements
-*. Omemo specifies libsignal to encrypt a symmetric message key and sends that to the receiver alongside an AEAD encrypted payload. Effectively adding the attribute of Authenticity.
-*. Omemo specifies a lower bound on the amount of PreKeys in that storage. (#Key < 20)
-*. Omemo specifies a rule for Key material transport which allows file-transfer and other services via XMPP and libsignal. (prekeymessage without a payload)
-*. Omemo introduces a rule for Key storage on an XMPP server
-*. Omemo specifies XML formatting for XMPP verbs (message formatting below)
+* Omemo specifies libsignal to encrypt a symmetric message key and sends that to the receiver alongside an AEAD encrypted payload. Effectively adding the attribute of Authenticity.
+* Omemo specifies a lower bound on the amount of PreKeys in that storage. (#Key < 20)
+* Omemo specifies a rule for Key material transport which allows file-transfer and other services via XMPP and libsignal. (prekeymessage without a payload)
+* Omemo introduces a rule for Key storage on an XMPP server
+* Omemo specifies XML formatting for XMPP verbs (message formatting below)
 
 Furthermore, Omemo is XMPP specific, as in, it specifies XML to send messages over XMPP.
 
@@ -20,10 +20,10 @@ Below are Omemo's Message formats with annotations to each one.
 Publishing a bundle to an XMPP server, this should be the first step performed after a Bundle is created. This step is followed by announcing support by adding an own device Id to the devices namespace.
 ```
 <iq from='juliet@capulet.lit' type='set' id='announce2'>
-  <pubsub xmlns='http://jabber.org/protocol/pubsub'>
-    <publish node='eu.siacs.conversations.axolotl.bundles:31415'>
+  <pubsub xmlns='http://jabber.org/protocol/pubsub'> <-- XMPP pubsub verb
+    <publish node='eu.siacs.conversations.axolotl.bundles:31415'> <-- publish bundle for device 31315
       <item>
-        <bundle xmlns='eu.siacs.conversations.axolotl'>
+        <bundle xmlns='eu.siacs.conversations.axolotl'> <-- Omemo top namespace
           <signedPreKeyPublic signedPreKeyId='1'>
             BASE64ENCODED...
           </signedPreKeyPublic>
@@ -33,7 +33,7 @@ Publishing a bundle to an XMPP server, this should be the first step performed a
           <identityKey>
             BASE64ENCODED...
           </identityKey>
-          <prekeys>
+          **<prekeys>**
             <preKeyPublic preKeyId='1'>
               BASE64ENCODED...
             </preKeyPublic>
