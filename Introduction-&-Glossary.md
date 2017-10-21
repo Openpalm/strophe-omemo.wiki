@@ -24,7 +24,7 @@ In this document we will present the project and explain how Omemo integrates wi
 | Ephemeral Key            | A randomly generated curve25519-donna keyPair used in X3DH                         |
 | KeyId/ Key ID            | an integer identifying a key within the store or bundle                            |
 | RegistrationId           | Registration ID required by Libsignal, an integer.                                 |
-| DeviceID                 | Device ID as specified in XEP 0384, an integer.                                            |
+| DeviceID                 | Device ID as specified in XEP 0384, an integer.                                       |
 | JID                      | Jabber Identifier                                                                  |
 | A || B                   | a concatenation of byte sequences A and B.                                         |
 | Store                    | a JSON object which is used to store and retrieve keys in libsignal                |
