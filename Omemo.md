@@ -9,7 +9,8 @@ Omemo wraps around libsignal and utilizes its forward secrecy attribute. On top 
 * Omemo introduces a rule for Key storage on an XMPP server
 * Omemo specifies XML formatting for XMPP verbs (message formatting below)
 
-Most of the above, bar the XML and PEP storage, are recommended usage of the libsignal library.[0]
+Most of the above, bar the XML and PEP storage, are recommended usage of the libsignal library.[video link][0]
+
 [0]:https://www.youtube.com/watch?v=7WnwSovjYMs
 
 Furthermore, Omemo is XMPP specific, as in, it specifies XML to send messages over XMPP.
