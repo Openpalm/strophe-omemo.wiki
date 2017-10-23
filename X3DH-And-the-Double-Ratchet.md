@@ -79,13 +79,37 @@ The buffers are instantiated, and ECDH is called. Later a check is made to see i
 
 X3DH specifies a three way Deffie Hellman procedure. Libsignal goes on to derive a root key under which a message key chain is set, also referred to as the sending chain ratchet.
 
-The resulting X3DH Shared Secret is passed on to an Key Derivation Function (KDF) and processed to derive a Master Key, or Root Key.
+The resulting X3DH Shared Secret is passed on to an Key Derivation Function (KDF) which outputs three arrays each of length 32 bytes, and processed to derive a Root Key, Sending Key and a possible Receiving key if we are not the initiator:
 
 ```
-masterKey = Internal.HKDF(sharedSecret.buffer, new ArrayBuffer(32), "WhisperText");
+masterKey = Internal.HKDF(sharedSecret.buffer, new ArrayBuffer(32), "WhisperText")
+
+where HKDF: 
+
+HKDF(input, salt, info) {
+            // Specific implementation of RFC 5869 that only returns the first 3 32-byte chunks
+            // TODO: We dont always need the third chunk, we might skip it
+            return Internal.crypto.sign(salt, input).then(function(PRK) {
+                var infoBuffer = new ArrayBuffer(info.byteLength + 1 + 32);
+                var infoArray = new Uint8Array(infoBuffer);
+                infoArray.set(new Uint8Array(info), 32);
+                infoArray[infoArray.length - 1] = 1;
+                return Internal.crypto.sign(PRK, infoBuffer.slice(32)).then(function(T1) {
+                    infoArray.set(new Uint8Array(T1));
+                    infoArray[infoArray.length - 1] = 2;
+                    return Internal.crypto.sign(PRK, infoBuffer).then(function(T2) {
+                        infoArray.set(new Uint8Array(T2));
+                        infoArray[infoArray.length - 1] = 3;
+                        return Internal.crypto.sign(PRK, infoBuffer).then(function(T3) {
+                            return [ T1, T2, T3 ];
+                        });
+                    });
+                });
+            });
+        },
 ```
 
-From the resulting key pair of the aforementioned KDF , the internal session JSON object is instantiated:
+From the result of the aforementioned KDF , the internal session JSON object is instantiated:
 
 ```
 session = {
@@ -109,8 +133,8 @@ calculateSendingRatchet() first looks at who's initiating, if it's us, then the 
 1. generate a new ephemral key and set it as the current sending ratchet
 2. preform ECDH(theirSignedPubKey, key from step 1.priv)
 3. run the result of 2. into a KDF and designate the result as a materkey
-4. using the public key from 1. as book keeping information, set the message chain key to master[1] (pub)
-and the rootKey to master[0] (priv)
+4. using the public key from 1. as book keeping information, 
+    set the message chain key to master[1] and the rootKey to master[0]
 ```
 
 code:
@@ -137,7 +161,8 @@ calculateSendingRatchet: function(session, remoteKey) {
 
 ```
 
-If we are not the initiators, then only book keeping information is set into the session object, and chain key material is derived using the function maybeStepRatchet() as 
+If we are not the initiators, then only book keeping information is set into the session object, and chain key material is derived using the function maybeStepRatchet().
+
 ### Theory links
 
 A more in depth inspection of Elliptic Curves can be found in [RFC7748][4], [RFC5903][3] and [RFC8031][5] and [Dan Bernstein's paper][8] mentioned above. For a better look at what the code does, please look at the [libsignal js file itself.][https://raw.githubusercontent.com/WhisperSystems/libsignal-protocol-javascript/master/dist/libsignal-protocol.js]
