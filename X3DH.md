@@ -25,10 +25,10 @@ OPKB	Bob's one-time prekey
 Once all keying material available, the process continues with the following calculations:
 
 ```
-    DH1 = DH(IKA, SPKB)
-    DH2 = DH(EKA, IKB)
-    DH3 = DH(EKA, SPKB)
-    SK = KDF(DH1 || DH2 || DH3)
+DH1 = DH(IKA, SPKB)
+DH2 = DH(EKA, IKB)
+DH3 = DH(EKA, SPKB)
+SK = KDF(DH1 || DH2 || DH3)
 ```
 
 where if an OPK is available, a fourth step is taken and the SK takes on the following inputs:
