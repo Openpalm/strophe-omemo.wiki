@@ -10,7 +10,7 @@ The implementation used in Libsignal uses [curve25519][1] but curve448 can also 
 
 ### Theory links
 
-curve25519 security is claimed to be *good enough* [7] and was verified by [Dan Bernstein][8] in his paper. Its use can be attributed to a missing curve448 implementation, but this fact has no baring on Libsignal X3DH strength as both curves are considered adequate by the Crypto community and curve25519 being designated as a safe curve.[6] 
+curve25519 security is claimed to be *good enough* [7] and was verified by [Dan Bernstein][8] in his paper. Its use can be attributed to a missing curve448 implementation, but this fact has no bearing on Libsignal X3DH strength as both curves are considered adequate by the Crypto community and curve25519 being designated as a safe curve.[6] 
 
 A more in depth inspection of Elliptic Curves can be found in [RFC7748][4], [RFC5903][3] and [RFC8031][5]
 
