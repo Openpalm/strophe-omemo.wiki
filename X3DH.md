@@ -20,9 +20,26 @@ SPKB	Bob's signed prekey
 OPKB	Bob's one-time prekey
 ```
 
-As discussed in previous chapters (Libsignal Session) Libsignal initialization takes care of generating Identity keys, signed prekeys and one-time keys (referred to simply as prekeys).
+Once all keying material available, the process continues with the following calculations:
 
-Alice's ephemeral key is a random curve25519 keypair that's generated on the fly internally on each session shared key calculation. It is discarded after the initial key is calculated, hence it's designation as ephemeral.
+```
+    DH1 = DH(IKA, SPKB)
+    DH2 = DH(EKA, IKB)
+    DH3 = DH(EKA, SPKB)
+    SK = KDF(DH1 || DH2 || DH3)
+```
+
+where if an OPK is available, a fourth step is taken and the SK takes on the following inputs:
+
+```
+  DH4 = DH(EKA, OPKB)
+  SK = KDF(DH1 || DH2 || DH3 || DH4)
+```
+
+where DH_i(priv_k, pub_k) is the i-th Deffie Hellman iteration and A || B being the concatenation of key byte sequences. The first parameter being a private key and the second being a public key. The signed Prekey's signature is furthermore validated by Libsignal using XEdDSA. This acts as a mechanism for message-tampering detection, in case identity key compromise.
+
+As discussed in previous chapters (Libsignal Session) Libsignal initialization takes care of generating Identity keys, signed prekeys and one-time keys (referred to simply as prekeys). Alice's ephemeral key is a random curve25519 keypair that's generated on-the-fly, internally, for each session shared key calculation. It is discarded after the initial key is calculated and its public part sent to the receiver as part of the initial message, hence it's designation as ephemeral. Bob's one-time prekey is discarded by Bob after he receives and processes all messages sent using the initial key. Keying material is discarded once the shared key calculation is finalized on both ends is finalized, having primed both Root and Message key chains.
+
 
 ### Theory links
 
