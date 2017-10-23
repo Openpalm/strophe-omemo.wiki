@@ -32,6 +32,7 @@ Afforded by GCM-AES Authenticated Encryption with Additional Data (AEAD) as reco
 
 Below are Omemo's Message formats with annotations to each one. 
 
+##### 1
 The first step is publishing a bundle to an XMPP server, this step is followed by announcing support by adding an own device Id to the devices namespace.
 
 Furthermore, we assume that users are subscribed to each other, this is needed for updates/discovery events.
@@ -70,6 +71,8 @@ Furthermore, we assume that users are subscribed to each other, this is needed f
 </iq>
 ```
 
+##### 2 
+
 Anouncing support to an XMPP server by issuing a pubsub for a device ID to the namespace eu.siacs.conversations.axolotl.devicelist, concatenting its entry to an existing list if one exists, or creating a new one.
 
 The example below adds a new device entry to the namespace:
@@ -87,6 +90,8 @@ The example below adds a new device entry to the namespace:
 </iq>
 ```
 
+##### 3
+
 Adding a device to an existing list is similar to the above code, we merely re-publish a new XML, adding a device entry to the list:
 
 ```
@@ -103,6 +108,8 @@ Adding a device to an existing list is similar to the above code, we merely re-p
   </pubsub>
 </iq>
 ```
+
+##### 4
 
 Discovering support is a broadcast issued by users to their subscribed participants/friendslist.
 
@@ -123,9 +130,12 @@ Discovering support is a broadcast issued by users to their subscribed participa
   </event>
 </message>
 ```
-In order to Romeo to establish a Session with Juliet, he must fetch her bundle and extract a *public bundle* record to instantiate libsignal with, we only show the XMPP request here:
 
 NOTE: Please pay attention to the 5th line as it specifies that this message is a prekey message with <key prekey="true", this lets Juliet know which libsignal decrypt function to use in order to decrypt the message.
+
+##### 5 
+
+In order to Romeo to establish a Session with Juliet, he must fetch her bundle and extract a *public bundle* record to instantiate libsignal with, we only show the XMPP request here:
 
 ```
 <iq type='get'
@@ -137,6 +147,8 @@ NOTE: Please pay attention to the 5th line as it specifies that this message is 
   </pubsub>
 </iq>
 ```
+
+##### 6
 
 In order to send a message, Romeo goes through the steps described above, and compiles the following XML:
 
@@ -155,8 +167,9 @@ In order to send a message, Romeo goes through the steps described above, and co
   <store xmlns='urn:xmpp:hints'/>
 </message>
 ```
+##### 7
 
-Romeo might want to send a file, an image, a heartbeat, or instantiate the session on different devices that Alice my have online, after establishing a session on only one. These messages are similar to the above, but lack a payload.
+Romeo might want to send a file, an image, a heartbeat, or instantiate the session on different devices that Alice my have online, after establishing a session on only one. These messages are similar to the above, but lack a GCM ciphertext payload.
 
 ```
 <encrypted xmlns='eu.siacs.conversations.axolotl'>
