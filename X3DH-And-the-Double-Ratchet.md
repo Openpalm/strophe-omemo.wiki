@@ -1,5 +1,4 @@
-### Introduction
-
+### X3DH
 At its core, Libsignal uses the Extended Triple Diffie-Hellman (X3DH) procedure to establish an, asymmetric, authenticated shared-secret based connection between two parties. X3DH provides forward secrecy and cryptographic deniability.[0]
 
 [0]:https://signal.org/docs/specifications/x3dh/#introduction
@@ -34,8 +33,8 @@ SK = KDF(DH1 || DH2 || DH3)
 where if an OPK is available, a fourth step is taken and the SK takes on the following inputs:
 
 ```
-  DH4 = DH(EKA, OPKB)
-  SK = KDF(DH1 || DH2 || DH3 || DH4)
+DH4 = DH(EKA, OPKB)
+SK = KDF(DH1 || DH2 || DH3 || DH4)
 ```
 
 where DH_i(priv_k, pub_k) is the i-th Deffie Hellman and A || B being the concatenation of key byte sequences. The first parameter being a private key and the second being a public key. The signed Prekey's signature is furthermore validated by Libsignal using [XEdDSA][9]. This acts as a mechanism for message-tampering detection, in case identity key compromise.
@@ -75,6 +74,37 @@ X3DH is called by processV3, which is called by both SessionBuilder and decryptP
 Upon inspection of the code, we see that a check is made to see who is performing the first step. If it's the sender, then the newly generated Ephemeral Key is set as ourSignedKey = ourEphemeralKey, and the process proceeds, otherwise it is set as theirSignedPubKey = theirEphemeralPubKey, assuming that it is has been passed in as a parameter.
 
 The buffers are instantiated, and ECDH is called. Later a check is made to see if a one-time PreKey is present, if it is, the extra step is taken. 
+
+### X3DH and the Double Ratchet. (Root Keys, Chain Keys)
+
+X3DH specifies a three way Deffie Hellman procedure. Libsignal goes on to derive a root key under which a message key chain is set, also referred to as the sending chain ratchet.
+
+The resulting X3DH Shared Secret is passed on to an Key Derivation Function (KDF) and processed to derive a Master Key, or Root Key.
+
+```
+Internal.HKDF(sharedSecret.buffer, new ArrayBuffer(32), "WhisperText");
+```
+
+From the resulting key pair of the aforementioned KDF , the internal session JSON object is instantiated:
+
+```
+var session = {
+                currentRatchet: {
+                    rootKey                : masterKey[0], <-- rootkey set , [0] being a private key.
+                    lastRemoteEphemeralKey : theirSignedPubKey,
+                    previousCounter        : 0
+                },
+                indexInfo: {
+                    remoteIdentityKey : theirIdentityPubKey,
+                    closed            : -1
+                },
+                oldRatchetList: []
+            };
+```
+After which the function calculateSendingRatchet(session, theirSignedPubKey) is called. 
+
+calculateSendingRatchet() first looks at who's initiating, if it's us, then the chain has to be created from the above keying material: 
+
 
 ### Theory links
 
