@@ -46,9 +46,7 @@ As discussed in previous chapters (Libsignal Session) Libsignal initialization t
 
 we assume a libsignal address was created, loaded, and that a libsignal SessionBuilder object was called.
 
-1. The process starts by calling .processPreKey
-
-Called by the internal function processV3, which is called by both SessionBuilder and decryptPreKeyWhisperMessage, we show here only an edited snippet that exemplifies X3DH:
+X3DH is called by processV3, which is called by both SessionBuilder and decryptPreKeyWhisperMessage, we show here only an edited snippet that exemplifies X3DH:
 
 ```
   if (isInitiator) {
