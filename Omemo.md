@@ -2,7 +2,8 @@
 
 Omemo wraps around libsignal and utilizes its forward secrecy attribute. On top of libsignal, Omemo specifies the following specifications:
 
-## Omemo's added specifications
+## Omemo's specifications
+
 * Omemo specifies libsignal to encrypt a symmetric message key and sends that to the receiver alongside an AEAD encrypted payload. Effectively adding the attribute of Authenticity.
 * Omemo specifies a lower bound on the amount of PreKeys in that storage. (#Key < 20)
 * Omemo specifies a rule for Key material transport which allows file-transfer and other services via XMPP and libsignal. (prekeymessage without a payload)
