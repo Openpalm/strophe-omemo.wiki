@@ -40,5 +40,30 @@ In this document we will present the project and explain how Omemo integrates wi
 If while reading you encounter any terms you think should be included in this glossary, please open an issue.
 
 
-### General Overview of Omemo
+### General Overview of Omemo Stack
+
+
+##### Setup And Broacasting ability
+
+1. Each party generates a 'key bundle' including
+
+```
+Device Id
+Identity Key
+Signed PreKey
+Signature
+100 PreKeys
+```
+The above is referred to as the bundle. The public part of each of these keys is taken, wrapped in XML and sent to a PEP node on an XMPP server.
+
+![PEP broadcast](https://i.imgur.com/QHdfgJ2.png)
+
+
+##### Composing First Message
+
+
+##### Sending First Message
+
+
+##### Receiving First Message
 
