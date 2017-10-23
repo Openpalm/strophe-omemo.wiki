@@ -1,17 +1,20 @@
-Omemo wraps around libsignal and utilizes its forward secrecy attribute. On top of libsignal, Omemo specifies the following functional requirements:
+Omemo wraps around libsignal and utilizes its forward secrecy attribute. On top of libsignal, Omemo specifies the following specifications:
 
-## Functional Requirements
+## Omemo's added specifications
 * Omemo specifies libsignal to encrypt a symmetric message key and sends that to the receiver alongside an AEAD encrypted payload. Effectively adding the attribute of Authenticity.
 * Omemo specifies a lower bound on the amount of PreKeys in that storage. (#Key < 20)
 * Omemo specifies a rule for Key material transport which allows file-transfer and other services via XMPP and libsignal. (prekeymessage without a payload)
 * Omemo introduces a rule for Key storage on an XMPP server
 * Omemo specifies XML formatting for XMPP verbs (message formatting below)
 
+Most of the above, bar the XML and PEP storage, are recommended usage of the libsignal library.[0]
+[0]:https://www.youtube.com/watch?v=7WnwSovjYMs
+
 Furthermore, Omemo is XMPP specific, as in, it specifies XML to send messages over XMPP.
 
-While libsignal allows all this as its use is open for the user, the creators of Omemo specify this and enshrine it as a XEP. Libsignal is primarily a forward secrecy protocol, while Omemo's contribution is Authenticated encryption.
+While libsignal allows all this as its use is open for the user, the creators of Omemo specify this and enshrine it as a XEP. Libsignal is primarily a forward secrecy protocol and identity/session authentication, while Omemo's contribution is Authenticated encryption for symmetric message encryption. Again, this is recommended use by [0].
 
-To reiterate and make clear, functionally, Omemo's main contribution is encrypting a message using AES-GCM with a symmetric key, which introduces authentication to messages sent using libsignal, as libsignal on its own is a double ratchet that focuses on forward secrecy. This makes Omemo a protocol that offers Authenticated Forward Secrecy.
+To reiterate and make clear, functionally, Omemo's main contribution is encrypting a message using AES-GCM with a symmetric key, which introduces authentication to messages sent using libsignal, as libsignal on its own is a double ratchet that focuses on forward secrecy and only authenticates the recipient once upon session initiation. This makes Omemo a protocol that offers Authenticated Forward Secrecy, while maintaining deniability, since participant signatures are only involved in the initial X3DH procedure.
 
 Omemo's interaction with an XMPP capable server are yet to implemented pending a rework of the existing code, the nature of the work is specified in the Future Work chapter. This comment will be modified accordingly when changes are made.
 
