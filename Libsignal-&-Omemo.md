@@ -6,7 +6,7 @@ In order to allow libsignal to function, each party must generate a *bundle* con
                                                                                 
 ```
 0. Registration Id (registrationId)        
-1. Identity Key (Identifier (jid), keyPair)      
+1. Identity Key (Identifier v jid, keyPair)      
 2. Signed Key (keyPair, keyId, Signature)  
 3. Pre Key (keyPair, keyId)                                
 ```                                                                             
