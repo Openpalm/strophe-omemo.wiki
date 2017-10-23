@@ -8,6 +8,8 @@ At its core, Libsignal uses the Extended Triple Diffie-Hellman (X3DH) procedure 
 
 The implementation used in Libsignal uses [curve25519][1] but curve448 can also be used in its stead. curve448 is claimed to be cryptographically stronger due to using a larger prime and resulting larger keys with 32 Octets for curve25519 and 56 Octets for curve448.[2]
 
+curve25519 security is claimed to be *good enough* [7] and was verified by [Dan Bernstein][8] in his paper. Its use has no bearing on Libsignal X3DH strength as both curves are considered adequate by the Crypto community and curve25519 being designated as a safe curve.[6] 
+
 ### Practice
 
 X3DH requires the following keys to generate the shared secret key used by Alice and Bob:
@@ -42,8 +44,6 @@ As discussed in previous chapters (Libsignal Session) Libsignal initialization t
 
 
 ### Theory links
-
-curve25519 security is claimed to be *good enough* [7] and was verified by [Dan Bernstein][8] in his paper. Its use has no bearing on Libsignal X3DH strength as both curves are considered adequate by the Crypto community and curve25519 being designated as a safe curve.[6] 
 
 A more in depth inspection of Elliptic Curves can be found in [RFC7748][4], [RFC5903][3] and [RFC8031][5] and Dan Bernstein's paper mentioned above.
 
