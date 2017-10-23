@@ -23,7 +23,7 @@ To reiterate and make clear, functionally, Omemo's main contribution is encrypti
 #### Forward Secrecy
 Afforded by the Libsignal double ratchet
 #### Repudiation
-Afforded by Libsignal by key deletion and not involving the signed key or signature beyond session establishment.
+Afforded by Libsignal via key deletion and not involving the signed key or signature beyond session establishment.
 #### Authenticity
 Afforded by GCM-AES Authenticated Encryption with Additional Data (AEAD) as recommended by libsignal and specified in Omemo.
 
