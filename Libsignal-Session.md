@@ -23,8 +23,8 @@ Psuedocode in JSON format for clarity:
 **Sender retrieves public record from a stored bundle (retrieved over XMPP or otherwise)**
 This could be an Omemo bundle from a PEP, in which case a single PreKey has to be chosen by whatever function is used to construct this *PreKey* public bundle.
 ```
-receiverPublicBundle =  {
-          theirJid:
+receiver =  {
+          Jid:
           RegistrationId:
           IdentityKey: pubKey,
           SignedPreKey: {
@@ -41,11 +41,11 @@ receiverPublicBundle =  {
 
 **Sender Constructs Address Object:**
 ```
-receiverAddress = new SignalProtocolAddress(receiverJid, receiverRegistrationId)
+receiverAddress = new SignalProtocolAddress(receiver.Jid, receiver.RegistrationId)
 ```
 **Sender Instantiates Libsignal Object by calling SessionBuilder, proceeding to process the Record:**
 ```
-SenderSession = new libsignal.SessionBuilder(SenderStore, receiverAddress).processPreKey(receiverPublicBundle)
+SenderSession = new libsignal.SessionBuilder(SenderStore, receiverAddress).processPreKey(receiver)
 ```
 SenderStore is a local store populated with the Sender's own key. It's used to retrieve the sender's Identity and Signed Keys in order to perform an initial X3DH step that primes the process.
 
