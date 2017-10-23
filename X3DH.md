@@ -42,6 +42,41 @@ where DH_i(priv_k, pub_k) is the i-th Deffie Hellman and A || B being the concat
 
 As discussed in previous chapters (Libsignal Session) Libsignal initialization takes care of generating Identity keys, signed prekeys and one-time keys (referred to simply as prekeys). Alice's ephemeral key is a random curve25519 keypair that's generated on-the-fly, internally, for each session shared key calculation. It is discarded after the initial key is calculated and its public part sent to the receiver as part of the initial message, hence it's designation as ephemeral. Bob's one-time prekey is discarded by Bob after he receives and processes all messages sent using the initial key. Keying material is discarded once the shared key calculation is finalized on both ends, having primed both Root and Message key chains required by the Double Ratchet.
 
+### Libsignal Javascript Code of X3DH in action
+
+we assume a libsignal address was created, loaded, and that a libsignal SessionBuilder object was called.
+
+1. The process starts by calling .processPreKey
+
+Called by the internal function processV3, which is called by both SessionBuilder and decryptPreKeyWhisperMessage, we show here only an edited snippet that exemplifies X3DH:
+
+```
+  if (isInitiator) {
+            ourSignedKey = ourEphemeralKey;
+        } else {
+            theirSignedPubKey = theirEphemeralPubKey;
+        }
+        if (ourEphemeralKey === undefined || theirEphemeralPubKey === undefined) {
+            sharedSecret = new Uint8Array(32 * 4);
+        } else {
+            sharedSecret = new Uint8Array(32 * 5);
+        }
+        return Promise.all([
+            Internal.crypto.ECDHE(theirSignedPubKey, ourIdentityKey.privKey),
+            Internal.crypto.ECDHE(theirIdentityPubKey, ourSignedKey.privKey),
+            Internal.crypto.ECDHE(theirSignedPubKey, ourSignedKey.privKey)
+        ]).then(function(ecRes) {
+            if (ourEphemeralKey !== undefined && theirEphemeralPubKey !== undefined) {
+                return Internal.crypto.ECDHE(
+                    theirEphemeralPubKey, ourEphemeralKey.privKey
+                ).then(function(ecRes4) {
+                    sharedSecret.set(new Uint8Array(ecRes4), 32 * 4);
+                });
+            }
+```
+Upon inspection of the code, we see that a check is made to see who is performing the first step. If it's the sender, then the newly generated Ephemeral Key is set as ourSignedKey = ourEphemeralKey, and the process proceeds, otherwise it is set as theirSignedPubKey = theirEphemeralPubKey, assuming that it is has been passed in as a parameter.
+
+The buffers are instantiated, and ECDH is called. Later a check is made to see if a one-time PreKey is present, if it is, the extra step is taken. 
 
 ### Theory links
 
