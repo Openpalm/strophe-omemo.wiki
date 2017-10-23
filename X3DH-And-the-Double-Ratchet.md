@@ -111,6 +111,7 @@ calculateSendingRatchet() first looks at who's initiating, if it's us, then the 
 3. run the result of 2. into a KDF and designate the result as a materkey
 4. using the public key from 1. as book keeping information, set the message chain key to master[1] (pub)
 and the rootKey to master[0] (priv)
+```
 
 code:
 
