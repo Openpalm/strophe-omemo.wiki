@@ -24,8 +24,8 @@ Psuedocode in JSON format for clarity:
 This could be an Omemo bundle from a PEP, in which case a single PreKey has to be chosen by whatever function is used to construct this *PreKey* public bundle.
 ```
 receiver =  {
-          Jid:
-          RegistrationId:
+          Jid: <-- not necessary for libsignal, book keeping information. ProcessPrekey disregards this field.
+          RegistrationId: <-- RegistrationId in libsignal, Device Id in omemo
           IdentityKey: pubKey,
           SignedPreKey: {
             keyId     : keyId,
