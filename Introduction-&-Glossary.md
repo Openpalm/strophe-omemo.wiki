@@ -59,10 +59,9 @@ The above is referred to as the bundle. The public part of each of these keys is
 ![PEP broadcast](https://i.imgur.com/QHdfgJ2.png)
 
 
-##### Composing First Message
+##### Composing and Sending First Message
+![pep_fetch_compose_send](https://i.imgur.com/rjeevFx.png)
 
-
-##### Sending First Message
 
 
 ##### Receiving First Message
