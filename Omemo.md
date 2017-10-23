@@ -110,6 +110,8 @@ Adding a device to an existing list is similar to the above code, we merely re-p
 </iq>
 ```
 
+care must be taken when multiple devices try to add themselves to the list. updating overwrites the old XML with the published one - a device must check if its update was successful, and if not, assume a race condition and behave accordingly. (suggestion: republishing with a timer and further checks)
+
 ##### 4
 
 Discovering support is a broadcast issued by users to their subscribed participants/friendslist.
