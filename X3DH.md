@@ -1,6 +1,6 @@
-Libsignal uses the Extended Triple Diffie-Hellman (X3DH) procedure to establish an authenticated connection between two parties. X3DH provides forward secrecy and cryptographic deniability.[X3DHintro]
+Libsignal uses the Extended Triple Diffie-Hellman (X3DH) procedure to establish an authenticated connection between two parties. X3DH provides forward secrecy and cryptographic deniability.[0]
 
-[X3DHintro]:https://signal.org/docs/specifications/x3dh/#introduction
+[0]:https://signal.org/docs/specifications/x3dh/#introduction
 
 
 
