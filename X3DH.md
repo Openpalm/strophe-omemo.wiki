@@ -38,7 +38,7 @@ where if an OPK is available, a fourth step is taken and the SK takes on the fol
   SK = KDF(DH1 || DH2 || DH3 || DH4)
 ```
 
-where DH_i(priv_k, pub_k) is the i-th Deffie Hellman and A || B being the concatenation of key byte sequences. The first parameter being a private key and the second being a public key. The signed Prekey's signature is furthermore validated by Libsignal using XEdDSA. This acts as a mechanism for message-tampering detection, in case identity key compromise.
+where DH_i(priv_k, pub_k) is the i-th Deffie Hellman and A || B being the concatenation of key byte sequences. The first parameter being a private key and the second being a public key. The signed Prekey's signature is furthermore validated by Libsignal using [XEdDSA][9]. This acts as a mechanism for message-tampering detection, in case identity key compromise.
 
 As discussed in previous chapters (Libsignal Session) Libsignal initialization takes care of generating Identity keys, signed prekeys and one-time keys (referred to simply as prekeys). Alice's ephemeral key is a random curve25519 keypair that's generated on-the-fly, internally, for each session shared key calculation. It is discarded after the initial key is calculated and its public part sent to the receiver as part of the initial message, hence it's designation as ephemeral. Bob's one-time prekey is discarded by Bob after he receives and processes all messages sent using the initial key. Keying material is discarded once the shared key calculation is finalized on both ends, having primed both Root and Message key chains required by the Double Ratchet.
 
@@ -53,6 +53,6 @@ A more in depth inspection of Elliptic Curves can be found in [RFC7748][4], [RFC
 [6]:http://safecurves.cr.yp.to/
 [7]:https://fossil.net2o.de/net2o/wiki?name=curve25519
 [8]:http://cr.yp.to/papers.html#curve25519
-
+[9]:https://signal.org/docs/specifications/xeddsa/
 
 
