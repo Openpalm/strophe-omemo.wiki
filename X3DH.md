@@ -45,7 +45,7 @@ As discussed in previous chapters (Libsignal Session) Libsignal initialization t
 
 ### Theory links
 
-A more in depth inspection of Elliptic Curves can be found in [RFC7748][4], [RFC5903][3] and [RFC8031][5] and Dan Bernstein's paper mentioned above.
+A more in depth inspection of Elliptic Curves can be found in [RFC7748][4], [RFC5903][3] and [RFC8031][5] and [Dan Bernstein's paper][8] mentioned above.
 
 [3]:https://www.heise.de/netze/rfc/rfcs/rfc5903.shtml
 [4]:https://tools.ietf.org/html/rfc7748
