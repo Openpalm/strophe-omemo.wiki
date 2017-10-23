@@ -156,7 +156,7 @@ In order to send a message, Romeo goes through the steps described above, and co
 </message>
 ```
 
-Romeo might want to send a file, an image, a heartbeat, or instantiate the session on different devices that Alice my have online, after establishing a session on only one. These messages are similar to the above, but lack a <payload>.
+Romeo might want to send a file, an image, a heartbeat, or instantiate the session on different devices that Alice my have online, after establishing a session on only one. These messages are similar to the above, but lack a payload.
 
 ```
 <encrypted xmlns='eu.siacs.conversations.axolotl'>
