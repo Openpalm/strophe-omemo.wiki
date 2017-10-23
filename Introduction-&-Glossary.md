@@ -38,3 +38,7 @@ In this document we will present the project and explain how Omemo integrates wi
 [2]:https://en.wikipedia.org/wiki/OMEMO                                         
                                                                                 
 If while reading you encounter any terms you think should be included in this glossary, please open an issue.
+
+
+### General Overview of Omemo
+
