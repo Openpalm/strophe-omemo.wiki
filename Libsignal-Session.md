@@ -25,14 +25,14 @@ This could be an Omemo bundle from a PEP, in which case a single PreKey has to b
 ```
 receiverPublicBundle =  {
           theirJid:
-          theirRegistrationId:
-          theirIdentityKey: pubKey,
-          theirSignedPreKey: {
+          RegistrationId:
+          IdentityKey: pubKey,
+          SignedPreKey: {
             keyId     : keyId,
             publicKey : pubKey,
             signature : signature
           },
-          theirPreKey: {
+          PreKey: {
             keyId     : keyId,
             publicKey : pubKey
           }
