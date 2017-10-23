@@ -82,33 +82,64 @@ X3DH specifies a three way Deffie Hellman procedure. Libsignal goes on to derive
 The resulting X3DH Shared Secret is passed on to an Key Derivation Function (KDF) and processed to derive a Master Key, or Root Key.
 
 ```
-Internal.HKDF(sharedSecret.buffer, new ArrayBuffer(32), "WhisperText");
+masterKey = Internal.HKDF(sharedSecret.buffer, new ArrayBuffer(32), "WhisperText");
 ```
 
 From the resulting key pair of the aforementioned KDF , the internal session JSON object is instantiated:
 
 ```
-var session = {
-                currentRatchet: {
-                    rootKey                : masterKey[0], <-- rootkey set , [0] being a private key.
-                    lastRemoteEphemeralKey : theirSignedPubKey,
-                    previousCounter        : 0
-                },
-                indexInfo: {
-                    remoteIdentityKey : theirIdentityPubKey,
-                    closed            : -1
-                },
-                oldRatchetList: []
-            };
+session = {
+       currentRatchet: {
+           rootKey : masterKey[0],
+           lastRemoteEphemeralKey : theirSignedPubKey,
+           previousCounter : 0
+        },
+        indexInfo: {
+           remoteIdentityKey : theirIdentityPubKey,
+           closed            : -1
+        },
+        oldRatchetList: []
+      }
 ```
 After which the function calculateSendingRatchet(session, theirSignedPubKey) is called. 
 
-calculateSendingRatchet() first looks at who's initiating, if it's us, then the chain has to be created from the above keying material: 
+calculateSendingRatchet() first looks at who's initiating, if it's us, then the chain has to be derived from the above keying material in the following steps:
 
+```
+1. generate a new ephemral key and set it as the current sending ratchet
+2. preform ECDH(theirSignedPubKey, key from step 1.priv)
+3. run the result of 2. into a KDF and designate the result as a materkey
+4. using the public key from 1. as book keeping information, set the message chain key to master[1] (pub)
+and the rootKey to master[0] (priv)
 
+code:
+
+```
+calculateSendingRatchet: function(session, remoteKey) {
+      var ratchet = session.currentRatchet;
+
+      return Internal.crypto.ECDHE(
+          remoteKey, util.toArrayBuffer(ratchet.ephemeralKeyPair.privKey)
+      ).then(function(sharedSecret) {
+          return Internal.HKDF(
+              sharedSecret, util.toArrayBuffer(ratchet.rootKey), "WhisperRatchet"
+          );
+      }).then(function(masterKey) {
+          session[util.toString(ratchet.ephemeralKeyPair.pubKey)] = {
+              messageKeys : {},
+              chainKey    : { counter : -1, key : masterKey[1] },
+              chainType   : Internal.ChainType.SENDING
+          };
+          ratchet.rootKey = masterKey[0];
+      });
+  }
+
+```
+
+If we are not the initiators, then only book keeping information is set into the session object, and chain key material is derived using the function maybeStepRatchet() as 
 ### Theory links
 
-A more in depth inspection of Elliptic Curves can be found in [RFC7748][4], [RFC5903][3] and [RFC8031][5] and [Dan Bernstein's paper][8] mentioned above.
+A more in depth inspection of Elliptic Curves can be found in [RFC7748][4], [RFC5903][3] and [RFC8031][5] and [Dan Bernstein's paper][8] mentioned above. For a better look at what the code does, please look at the [libsignal js file itself.][https://raw.githubusercontent.com/WhisperSystems/libsignal-protocol-javascript/master/dist/libsignal-protocol.js]
 
 [3]:https://www.heise.de/netze/rfc/rfcs/rfc5903.shtml
 [4]:https://tools.ietf.org/html/rfc7748
