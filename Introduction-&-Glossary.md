@@ -64,5 +64,6 @@ The above is referred to as the bundle. The public part of each of these keys is
 
 
 
-##### Receiving First Message
+##### Receiving and Decrypying the First Message
 
+![](https://i.imgur.com/zLKHtKu.png)
