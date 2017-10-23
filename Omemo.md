@@ -125,6 +125,8 @@ Discovering support is a broadcast issued by users to their subscribed participa
 ```
 In order to Romeo to establish a Session with Juliet, he must fetch her bundle and extract a *public bundle* record to instantiate libsignal with, we only show the XMPP request here:
 
+NOTE: Please pay attention to the 5th line as it specifies that this message is a prekey message with <key prekey="true", this lets Juliet know which libsignal decrypt function to use in order to decrypt the message.
+
 ```
 <iq type='get'
     from='romeo@montague.lit'
@@ -138,7 +140,6 @@ In order to Romeo to establish a Session with Juliet, he must fetch her bundle a
 
 In order to send a message, Romeo goes through the steps described above, and compiles the following XML:
 
-NOTE: Please pay attention to the 5th line as it specifies that this message is a prekey message with <key prekey="true", this lets Juliet know which libsignal decrypt function to use in order to decrypt the message.
 
 ```
 <message to='juliet@capulet.lit' from='romeo@montague.lit' id='send1'>
