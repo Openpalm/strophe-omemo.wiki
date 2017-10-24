@@ -53,6 +53,8 @@ Libsignal sessions incur a high cost on initiation due to the X3DH handshake tha
 
 ##### Setup And Broacasting ability
 
+Below we give a visual representation of how Omemo and Libsignal work. We first show how participants broadcast their information, and how a single message can be exchanged between two participants. Multidevice support is a repetion of steps two and three, as alice only needs to retrieve bob's other device bundles.
+
 1. Each party generates a 'key bundle' including
 
 ```
@@ -62,7 +64,9 @@ Signed PreKey
 Signature
 100 PreKeys
 ```
-The above is referred to as the bundle. The public part of each of these keys is taken, wrapped in XML and sent to a PEP node on an XMPP server.
+The above is referred to as the bundle. The public part of each of these keys is taken, wrapped in XML and sent to a PEP node on an XMPP server. Each user can upload more than one bundle, but the arrow shown here is for one bundle only.
+
+It is useful to think of PreKeys as tan-numbers. And to think of Identity/Signature keys as a person/credit card combination. To initate a transaction, alice needs Bob's credit card, which she verifies using his signature, and moves on to initiate a session use a prekey (or tan number belonging to that credit card (device))
 
 ![PEP broadcast](https://i.imgur.com/QHdfgJ2.png)
 
