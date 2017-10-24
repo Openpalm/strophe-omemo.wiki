@@ -16,7 +16,7 @@ In this document we will present the project and explain how Omemo integrates wi
 +--------------------------+----------------------------------------------------+
 |          Term            |                     Definition                     |
 +--------------------------+----------------------------------------------------+
-| X3DH                     | https://signal.org/docs/specifications/x3dh/       |
+| X3DH                     | Extended Tripple Deffie Hellman                    |
 | Key Pair/KeyPair         | a 33/32 byte priv/pub curve25519-donna keyPair     |
 | IdentityKey/Identity Key | a Key Pair                                         |
 | SignedKey/Signed Key     | a Key Pair                                         |
