@@ -17,8 +17,8 @@ In this document we will present the project and explain how Omemo integrates wi
 |          Term            |                                     Definition                                     |
 +--------------------------+------------------------------------------------------------------------------------+
 | X3DH                     | https://signal.org/docs/specifications/x3dh/                                       |
-| IdentityKey/Identity Key | a 33/32 byte priv/pub curve25519-donna keyPair                                     |
-| SignedKey/Signed Key     | a 33/32 byte priv/pub curve25519-donna keyPair                                     |
+| IdentityKey/Identity Key | a 32/33 byte priv/pub curve25519-donna keyPair                                     |
+| SignedKey/Signed Key     | a 32/33 byte priv/pub curve25519-donna keyPair                                     |
 | Signature                | XEdDSA output, SHA256 digest of a signing procedure using the above keys           |
 | PreKey                   | a 33/32 byte priv/pub curve25519-donna keyPair                                     |
 | Ephemeral Key            | A randomly generated curve25519-donna keyPair used in X3DH                         |
@@ -28,7 +28,7 @@ In this document we will present the project and explain how Omemo integrates wi
 | JID                      | Jabber Identifier                                                                  |
 | A || B                   | a concatenation of byte sequences A and B.                                         |
 | Store                    | a JSON object which is used to store and retrieve keys in libsignal                |
-| Bundle                   | a record containing keys, either the store itself or specific selection of keys    |
+| Bundle                   | Record containing keys                                                                  |
 | Public Bundle            | a record containing the public parts of keys                                       |
 +--------------------------+------------------------------------------------------------------------------------+
 ```
