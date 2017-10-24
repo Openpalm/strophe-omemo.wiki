@@ -13,24 +13,25 @@ In this document we will present the project and explain how Omemo integrates wi
 
 ### Glossary of terms used in this wiki:
 ```
-+--------------------------+------------------------------------------------------------------------------------+
-|          Term            |                                     Definition                                     |
-+--------------------------+------------------------------------------------------------------------------------+
-| X3DH                     | https://signal.org/docs/specifications/x3dh/                                       |
-| IdentityKey/Identity Key | a 32/33 byte priv/pub curve25519-donna keyPair                                     |
-| SignedKey/Signed Key     | a 32/33 byte priv/pub curve25519-donna keyPair                                     |
-| Signature                | XEdDSA output, SHA256 digest                                                       |
-| PreKey                   | a 33/32 byte priv/pub curve25519-donna keyPair                                     |
-| Ephemeral Key            | A randomly generated curve25519-donna keyPair used in X3DH                         |
-| KeyId/ Key ID            | an integer identifying a key within the store or bundle                            |
-| RegistrationId           | Registration ID required by Libsignal, an integer.                                 |
-| DeviceID                 | Device ID as specified in XEP 0384, an integer.                                    |
-| JID                      | Jabber Identifier                                                                  |
-| A || B                   | a concatenation of byte sequences A and B.                                         |
-| Store                    | a JSON object which is used to store and retrieve keys in libsignal                |
-| Bundle                   | Record containing keys                                                                  |
-| Public Bundle            | a record containing the public parts of keys                                       |
-+--------------------------+------------------------------------------------------------------------------------+
++--------------------------+----------------------------------------------------+
+|          Term            |                     Definition                     |
++--------------------------+----------------------------------------------------+
+| X3DH                     | https://signal.org/docs/specifications/x3dh/       |
+| Key Pair/KeyPair         | a 33/32 byte priv/pub curve25519-donna keyPair     |
+| IdentityKey/Identity Key | a Key Pair                                         |
+| SignedKey/Signed Key     | a Key Pair                                         |
+| Signature                | XEdDSA output                                      |
+| PreKey                   | a Key Pair                                         |
+| Ephemeral Key            | A randomly KeyPair used in X3DH                    |
+| KeyId/ Key ID            | an integer identifying a key Pair                  |
+| RegistrationId           | Registration ID required by Libsignal, an integer. |
+| DeviceID                 | Device ID as specified in XEP 0384                 |
+| JID                      | Jabber Identifier                                  |
+| A || B                   | a concatenation of byte sequences A and B.         |
+| Store                    | a JSON object which is used to store keys          |
+| Bundle                   | a record containing keys                           |
+| Public Bundle            | a record containing the public parts of keys       |
++--------------------------+----------------------------------------------------+
 ```
 
 [0]:https://xmpp.org/extensions/xep-0384.html                                   
