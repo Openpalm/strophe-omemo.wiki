@@ -43,13 +43,13 @@ If while reading you encounter any terms you think should be included in this gl
 
 ### General Overview of the Omemo Stack
 
-The Omemo/Libsignal stack has one particular attribute that differentiates it from other cyrptographic messaging systems. That contribution is multidevice support. Encrypting a large payload can be expensive. Files, for example, can have a high cost if we were to encrypt it five times to send to five different devices.
+The Omemo/Libsignal stack has one particular attribute that differentiates it from other cyrptographic messaging systems. That contribution is multidevice support. Encrypting a large payload can be expensive. Files, for example, could incur a very high cost if were to repeatedly encrypt them over and over again for multiple devices.
 
-But if we encrypt the file once, and only encrypt its key five times to send to five different devices, we could save many cpu cycles.
+But if we encrypt the file once, and only encrypt its key five times, and then send to five different devices, we would have spared many CPU cycles in the process.
 
 Omemo uses AES-GCM to encrypt a message message once, and taken its key, libsignal encrypts that AES-Key five times if it is to be sent to five different devices. Given that this key is *always* 256bits, encrypting a 256bit key five times is cheaper than say, encrypting a 5MB (or 700GB) file five times.
 
-Libsignal sessions incur a high cost on initiation due to the X3DH handshake that executes a tripple deffie hellman key agreement, followed by message and root key chain creation. But future encryption and key advancement are achieved by applying a KDF to the chains, and that is relatively cheap when compared to encrypting files or even messages with AES over and over again.
+Libsignal sessions incur a high cost on initiation due to the X3DH handshake that executes a tripple deffie hellman key agreement, followed by message and root key chain setup. But future encryption and key advancement are achieved by applying a KDF on the chains which is relatively cheap when compared to encrypting files or even messages with AES over and over again.
 
 ##### Setup And Broacasting ability
 
