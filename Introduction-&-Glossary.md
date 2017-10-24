@@ -22,7 +22,7 @@ In this document we will present the project and explain how Omemo integrates wi
 | SignedKey/Signed Key     | a Key Pair                                         |
 | Signature                | XEdDSA output                                      |
 | PreKey                   | a Key Pair                                         |
-| Ephemeral Key            | A randomly KeyPair used in X3DH                    |
+| Ephemeral Key            | A randomly generated KeyPair used in X3DH          |
 | KeyId/ Key ID            | an integer identifying a key Pair                  |
 | RegistrationId           | Registration ID required by Libsignal, an integer. |
 | DeviceID                 | Device ID as specified in XEP 0384                 |
