@@ -16,7 +16,7 @@ In this document we will present the project and explain how Omemo integrates wi
 +--------------------------+------------------------------------------------------------------------------------+
 |          Term            |                                     Definition                                     |
 +--------------------------+------------------------------------------------------------------------------------+
-| X3DH                     | https://signal.org/docs/specifications/x3dh/                                      |
+| X3DH                     | https://signal.org/docs/specifications/x3dh/                                            |
 | IdentityKey/Identity Key | a 33/32 byte priv/pub curve25519-donna keyPair                                     |
 | SignedKey/Signed Key     | a 33/32 byte priv/pub curve25519-donna keyPair                                     |
 | Signature                | XEdDSA output, SHA256 digest of a signing procedure using the above keys           |
