@@ -69,8 +69,9 @@ Programmatically speaking, please see this JSON formatted representation:
      }
 
 where:
-   prekey[#] is the #-th preKey as saved in the store using the prefix 25519KeypreKey and suffice #. 
-   someKey.public is the pubKey field of a keyPair                     
+   1. prekey[#] is the #-th preKey as saved in the store using 
+      the prefix 25519KeypreKey and suffice #. 
+   2. someKey.public is the pubKey field of a keyPair                     
  ```                        
 
 They Key information stored locally and includes both public and private key parts, while the exported Omemo bundle only contains the public keys.
