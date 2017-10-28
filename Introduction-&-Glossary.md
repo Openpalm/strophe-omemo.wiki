@@ -32,6 +32,7 @@ In this document we will present the project and explain how Omemo integrates wi
 | Store          | a JSON object which is used to store keys          |
 | Bundle         | a record containing keys                           |
 | Public Bundle  | a record containing the public parts of keys       |
+| PEP            | Key-Value store on an XMPP server, XEP-016         |
 +----------------+----------------------------------------------------+
 ```
 
