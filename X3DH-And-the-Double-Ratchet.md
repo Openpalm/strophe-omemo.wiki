@@ -88,28 +88,10 @@ where HKDF:
 
 HKDF(input, salt, info) {
             // Specific implementation of RFC 5869 that only returns the first 3 32-byte chunks
-            // TODO: We dont always need the third chunk, we might skip it
-            return Internal.crypto.sign(salt, input).then(function(PRK) {
-                var infoBuffer = new ArrayBuffer(info.byteLength + 1 + 32);
-                var infoArray = new Uint8Array(infoBuffer);
-                infoArray.set(new Uint8Array(info), 32);
-                infoArray[infoArray.length - 1] = 1;
-                return Internal.crypto.sign(PRK, infoBuffer.slice(32)).then(function(T1) {
-                    infoArray.set(new Uint8Array(T1));
-                    infoArray[infoArray.length - 1] = 2;
-                    return Internal.crypto.sign(PRK, infoBuffer).then(function(T2) {
-                        infoArray.set(new Uint8Array(T2));
-                        infoArray[infoArray.length - 1] = 3;
-                        return Internal.crypto.sign(PRK, infoBuffer).then(function(T3) {
-                            return [ T1, T2, T3 ];
-                        });
-                    });
-                });
-            });
-        },
+        }
 ```
 
-From the result of the aforementioned KDF , the internal session JSON object is instantiated:
+From the result of the aforementioned KDF , the RootKey is set to masterKey[0], while the ChainKey is set to masterKey[1]. masterKey[2] is reserved to be used during encryption as its output is used as the encryption key for Libsignal's payload, and as such as the second or *next* chainKey. This can be seen by inspecting [libsignal-protocol.js][https://raw.githubusercontent.com/WhisperSystems/libsignal-protocol-javascript/master/dist/libsignal-protocol.js] by looking for the encrypt function and seeking the "keys" array. The code will not be included here as to avoid cluttering the document.
 
 ```
 session = {
@@ -152,7 +134,7 @@ calculateSendingRatchet: function(session, remoteKey) {
       }).then(function(masterKey) {
           session[util.toString(ratchet.ephemeralKeyPair.pubKey)] = {
               messageKeys : {},
-              chainKey    : { counter : -1, key : masterKey[1] },
+              chainKey    : { counter : -1, key : masterKey[1] }, 
               chainType   : Internal.ChainType.SENDING
           };
           ratchet.rootKey = masterKey[0];
