@@ -24,19 +24,19 @@ Below is a JSON representation of the bundles:
 **LibSignal Session Bundle:**
 
 ```                                                                                                                              
-    {                                                                        
-    registrationId:                                                          
-    identityKey:     receiver.identity.public                                                          
-    signedPreKey: {                                                          
-      keyId     :    receiver.signedKey.public                                                        
-      publicKey :    receiver.signedKey.pubKey                                                        
-      signature :    receiver.signedKey.signature                                                     
-      },                                                                     
-    preKey: {                                                                
-      keyId     :    receiver.preKey.keyId                                                       
-      publicKey :    receiver.preKey.pubKey                                                        
-      }                                                                      
-    }                                                                        
+  {                                            
+  registrationId:                              
+  identityKey:     receiver.identity.public    
+  signedPreKey: {                              
+    keyId     :    receiver.signedKey.public   
+    publicKey :    receiver.signedKey.pubKey   
+    signature :    receiver.signedKey.signature
+    },                                         
+  preKey: {                                    
+    keyId     :    receiver.preKey.keyId       
+    publicKey :    receiver.preKey.pubKey      
+    }                                          
+                        
 ```                                                                          
 
 **Omemo PEP Bundle:**
