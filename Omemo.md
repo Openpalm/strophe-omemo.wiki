@@ -4,7 +4,7 @@ Omemo wraps around libsignal and utilizes its forward secrecy attribute. On top 
 
 ## Omemo's specifications
 
-* Omemo specifies libsignal to encrypt a symmetric message key and sends that to the receiver alongside an AEAD encrypted payload. Effectively adding the attribute of Authenticity.
+* Omemo specifies libsignal to encrypt a symmetric MessageKey and sends that to the receiver alongside an AEAD encrypted payload. Effectively adding the attribute of Authenticity.
 * Omemo specifies a lower bound on the amount of PreKeys in that storage. (#Key < 20)
 * Omemo specifies a rule for Key material transport which allows file-transfer and other services via XMPP and libsignal. (prekeymessage without a payload)
 * Omemo introduces a rule for Key storage on an XMPP server
@@ -25,9 +25,9 @@ To reiterate and make clear, functionally, Omemo's main contribution is encrypti
 #### Forward Secrecy
 Afforded by the Libsignal double ratchet
 #### Repudiation
-Afforded by Libsignal via key deletion and not involving the signed key or signature beyond session establishment.
-#### Authenticity
-Afforded by GCM-AES Authenticated Encryption with Additional Data (AEAD) as recommended by libsignal and specified in Omemo.
+Non-repudiation is not a desirable attribute. For that reason signatures are only involved in the initial key agreement, and are kept out of the exchange that follows.
+#### Authenticated
+Afforded by GCM-AES GMAC Authenticated Encryption with Additional Data (AEAD) as recommended by libsignal and specified in Omemo. Also an attribute of Trust On First Use (TOFU), where libsignal involves the signedKey in the initial X3DH agreement to authenticate both parties to each other.
 
 ### XMPP Message Formatting
 
