@@ -43,7 +43,7 @@ If while reading you encounter any terms you think should be included in this gl
 
 ### General Overview of the Omemo Stack
 
-The Omemo/Libsignal stack has one particular attribute that differentiates it from other cyrptographic messaging systems. That contribution is multidevice support. Encrypting a large payload can be expensive. Files, for example, could incur a very high cost if were to repeatedly encrypt them over and over again for multiple devices.
+Omemo/Libsignal's draws from older protocols such as [OTR][https://otr.cypherpunks.ca/otr-wpes.pdf] and [SCIMP][https://web.archive.org/web/20150402122917/https://silentcircle.com/sites/default/themes/silentcircle/assets/downloads/SCIMP_paper.pdf]. Omemo/Libsignal in fact incorporates many concepts from OTR and SCIMP, as they do from others. Concepts such as  enable users to  Encrypting a large payload can be expensive. Files, for example, could incur a very high cost if were to repeatedly encrypt them over and over again for multiple devices.
 
 But if we encrypt the file once, and only encrypt its key five times, and then send to five different devices, we would have spared many CPU cycles in the process.
 
