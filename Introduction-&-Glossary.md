@@ -50,7 +50,7 @@ If while reading you encounter any terms you think should be included in this gl
 
 Omemo/Libsignal's draws on older protocols such as [Off The Record Messaging][2] (OTR) and [Silent Circle Instant Messaging Protocol][3] (SCIMP). It goes on to improve on the concepts introduced by these protocols to produce a more mature protocol that assures Perfect Forward Secrecy, adding Multi-device support and Offline messaging capabilities.
 
-The motivation behind Libsignal is to disseminate security that is simple to use and that requires little interaction on the user's part.[4][6] While Omemo adds a layer of book keeping that allows for multi-end to multi-end communication, even between offline participants.[5]
+The motivation behind Libsignal is to disseminate security that is simple to use and that requires little interaction on the user's part.[4] [6] While Omemo adds a layer of book keeping that allows for multi-end to multi-end communication, even between offline participants.[5]
 
 Libsignal is a Double Ratchet algorithm, meaning that at its core, there are two types of keys that govern its security, a root key, and a message key. Message keys are derived from root keys and both keys are *advanced* forward like in a ratchet, deleting older keys in the process and making sure that messages are not only encrypted, but are continuously encrypted with different keys. The fact that these keys are derived from an initial key agreement is expanded on in the [X3DH & The Double Ratchet][6] chapter.
 
