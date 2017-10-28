@@ -1,4 +1,4 @@
-Much like HTTP over SSL, Omemo relies on a Asymmetric Libsignal **session** to encrypt the message key of a symmetrically encrypted payload. This has the benefit of allowing cost efficient multi-device communication, off line messaging which ensures perfect secrecy through key deletion rules specified in Libsignal's double ratchet implementation.[1]
+Much like HTTP over SSL, Omemo relies on a Asymmetric Libsignal **session** to encrypt the MessageKey of a symmetrically encrypted payload. This has the benefit of allowing cost efficient multi-device communication, off line messaging which ensures perfect secrecy through key deletion rules specified in Libsignal's double ratchet implementation.[1]
 
 Omemo prescribes XMPP message recipes that serve as the basis for its storage format as well as message exchange.
                                                                                 
