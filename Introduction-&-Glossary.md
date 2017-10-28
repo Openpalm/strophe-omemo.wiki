@@ -17,6 +17,7 @@ In this document we will present the project and explain how Omemo integrates wi
 |     Term       |                     Definition                     |
 +----------------+----------------------------------------------------+
 | X3DH           | https://signal.org/docs/specifications/x3dh/       |
+| Session Key    | Result of X3DH                                     |
 | KDF            | Key Derivation Function                            |
 | KeyPair        | A 32/32 byte priv/pub curve25519-donna KeyPair     |
 | IdentityKey    | A KeyPair                                          |
