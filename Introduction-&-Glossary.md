@@ -36,20 +36,27 @@ In this document we will present the project and explain how Omemo integrates wi
 
 [0]:https://xmpp.org/extensions/xep-0384.html                                   
 [1]:https://signal.org/docs/specifications/doubleratchet/                       
-[2]:https://otr.cypherpunks.ca/otr-wpes.pdf                                        
+[2]:https://otr.cypherpunks.ca/otr-wpes.pdf
+[3]:https://web.archive.org/web/20150402122917/https://silentcircle.com/sites/default/themes/silentcircle/assets/downloads/SCIMP_paper.pdf     
+[4]:https://www.youtube.com/watch?v=kp-b8iTZqzM    
+[5]:https://en.wikipedia.org/wiki/OMEMO 
+[6]:https://github.com/Shokodemon/strophe-omemo/wiki/X3DH-And-the-Double-Ratchet
+[7]:https://www.youtube.com/watch?v=lt7uW6vDk00                        
                                                                                 
 If while reading you encounter any terms you think should be included in this glossary, please open an issue.
 
 
 ### General Overview of the Omemo Stack
 
-Omemo/Libsignal's draws on older protocols such as [Of The Record Messaging][2] and [SCIMP][https://web.archive.org/web/20150402122917/https://silentcircle.com/sites/default/themes/silentcircle/assets/downloads/SCIMP_paper.pdf]. Omemo/Libsignal in fact incorporates many concepts from OTR and SCIMP, as they do from others. Concepts such as  enable users to  Encrypting a large payload can be expensive. Files, for example, could incur a very high cost if were to repeatedly encrypt them over and over again for multiple devices.
+Omemo/Libsignal's draws on older protocols such as [Off The Record Messaging][2] (OTR) and [Silent Circle Instant Messaging Protocol][3] (SCIMP). It goes on to improve on the concepts introduced by these protocols to produce a more mature protocol that assures Perfect Forward Secrecy, adding Multi-device support and Offline messaging capabilities.
 
-But if we encrypt the file once, and only encrypt its key five times, and then send to five different devices, we would have spared many CPU cycles in the process.
+The motivation behind Libsignal is to disseminate security that is simple to use and that requires little interaction on the user's part.[4][6] While Omemo adds a layer of book keeping that allows for multi-end to multi-end communication, even between offline participants.[5]
 
-Omemo uses AES-GCM to encrypt a message message once, and taken its key, libsignal encrypts that AES-Key five times if it is to be sent to five different devices. Given that this key is *always* 256bits, encrypting a 256bit key five times is cheaper than say, encrypting a 5MB (or 700GB) file five times.
+Libsignal is a Double Ratchet algorithm, meaning that at its core, there are two types of keys that govern its security, a root key, and a message key. Message keys are derived from root keys and both keys are *advanced* forward like in a ratchet, deleting older keys in the process and making sure that messages are not only encrypted, but are continuously encrypted with different keys. The fact that these keys are derived from an initial key agreement is expanded on in the [X3DH & The Double Ratchet][6] chapter.
 
-Libsignal sessions incur a high cost on initiation due to the X3DH handshake that executes a tripple deffie hellman key agreement, followed by message and root key chain setup. But future encryption and key advancement are achieved by applying a KDF on the chains which is relatively cheap when compared to encrypting files or even messages with AES over and over again.
+Omemo mandates that a user publish a collection of public keys (IdentityKey, SignedKey, One-hundred Prekeys) which later enable session establishment with offline users, and sending to multiple devices.
+
+Another concept worth mentioning now the use of a hybrid approach to establishing Asymmetric Sessions and sending symmetrically encrypted payloads. Content is encrypted once, and only have their Key encrypted and sent alongside the encrypted payload. This ensures efficiency as content does not need to be repeatedly encrypted for each target device, only its 256Bit key which is much smaller in comparison.
 
 ##### Setup And Broacasting ability
 
