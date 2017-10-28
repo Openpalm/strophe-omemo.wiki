@@ -18,20 +18,22 @@ In this document we will present the project and explain how Omemo integrates wi
 +----------------+----------------------------------------------------+
 | X3DH           | https://signal.org/docs/specifications/x3dh/       |
 | KDF            | Key Derivation Function                            |
-| KeyPair        | a 33/32 byte priv/pub curve25519-donna keyPair     |
-| IdentityKey    | a Key Pair                                         |
-| SignedKey      | a Key Pair                                         |
+| KeyPair        | A 32/32 byte priv/pub curve25519-donna KeyPair     |
+| IdentityKey    | A KeyPair                                          |
+| SignedKey      | A KeyPair                                          |
 | Signature      | XEdDSA output                                      |
-| PreKey         | a Key Pair                                         |
+| PreKey         | A KeyPair                                          |
+| RootKey        | A KeyPair derived from a shared secret             |
+| ChainKey       | A KeyPair derived from a RootKey                   |
 | Ephemeral Key  | A randomly generated KeyPair used in X3DH          |
-| KeyId          | an integer identifying a key Pair                  |
+| KeyId          | an integer identifying a KeyPair                   |
 | RegistrationId | Registration ID required by Libsignal, an integer. |
 | DeviceID       | Device ID as specified in XEP 0384                 |
 | JID            | Jabber Identifier                                  |
-| A || B         | a concatenation of byte sequences A and B.         |
-| Store          | a JSON object which is used to store keys          |
-| Bundle         | a record containing keys                           |
-| Public Bundle  | a record containing the public parts of keys       |
+| A || B         | A concatenation of byte sequences A and B.         |
+| Store          | A JSON object which is used to store keys          |
+| Bundle         | A record containing keys                           |
+| Public Bundle  | A record containing the public parts of keys       |
 | PEP            | Key-Value store on an XMPP server, XEP-016         |
 +----------------+----------------------------------------------------+
 ```
@@ -75,7 +77,7 @@ Signature
 ```
 The above is referred to as the bundle. The public part of each of these keys is taken, wrapped in XML and sent to a PEP node on an XMPP server. Each user can upload more than one bundle, but the arrow shown in the next graphic is for one bundle only.
 
-It is useful to think of PreKeys as tan-numbers. And to think of Identity/Signature keys as a person/credit card combination. To initate a transaction, Alice needs Bob's credit card (device/identity), which she verifies using his signature, and moves on to initiate a session use a prekey (or tan number belonging to that credit card)
+It is useful to think of PreKeys as tan-number pairs, one public, one private. And to think of Identity/Signature keys as a person/credit card combination. To initiate a transaction, Alice needs Bob's credit card (device/identity), which she verifies using his signature, and moves on to initiate a session use a PreKey (or public part of a tan with id # belonging to that credit card)
 
 ![PEP broadcast](https://i.imgur.com/QHdfgJ2.png)
 
