@@ -1,10 +1,6 @@
 ### X3DH
 At its core, Libsignal uses the Extended Triple Diffie-Hellman (X3DH) procedure to establish an, asymmetric, authenticated shared-secret based connection between two parties. X3DH provides forward secrecy and cryptographic deniability.[0]
 
-[0]:https://signal.org/docs/specifications/x3dh/#introduction
-[1]:https://signal.org/docs/specifications/x3dh/#x3dh-parameters
-[2]:https://moderncrypto.org/mail-archive/curves/2015/000648.html
-
 The implementation used in Libsignal uses [curve25519][1] but curve448 can also be used in its stead. curve448 is claimed to be cryptographically stronger due to using a larger prime and resulting larger keys with 32 Octets for curve25519 and 56 Octets for curve448.[2]
 
 curve25519 security is claimed to be *good enough* [7] and was verified by [Dan Bernstein][8] in his paper. Its use has no bearing on Libsignal X3DH strength as both curves are considered adequate by the Crypto community and curve25519 being designated as a safe curve.[6] 
@@ -91,7 +87,7 @@ HKDF(input, salt, info) {
         }
 ```
 
-From the result of the aforementioned KDF , the RootKey is set to masterKey[0], while the ChainKey is set to masterKey[1]. masterKey[2] is reserved to be used during encryption as its output is used as the encryption key for Libsignal's payload, and as such as the second or *next* chainKey. This can be seen by inspecting [libsignal-protocol.js][https://raw.githubusercontent.com/WhisperSystems/libsignal-protocol-javascript/master/dist/libsignal-protocol.js] by looking for the encrypt function and seeking the "keys" array. The code will not be included here as to avoid cluttering the document.
+From the result of the aforementioned KDF , the RootKey is set to masterKey[0], while the ChainKey is set to masterKey[1]. masterKey[2] is reserved to be used during encryption as its output is used as the encryption key for Libsignal's payload, and as such as the second or *next* chainKey. This can be seen by inspecting [libsignal-protocol.js][10] by looking for the encrypt function and seeking the "keys" array. The code will not be included here as to avoid cluttering the document.
 
 ```
 session = {
@@ -149,6 +145,10 @@ If we are not the initiators, then only book keeping information is set into the
 
 A more in depth inspection of Elliptic Curves can be found in [RFC7748][4], [RFC5903][3] and [RFC8031][5] and [Dan Bernstein's paper][8] mentioned above. For a better look at what the code does, please look at the [libsignal js file itself.][https://raw.githubusercontent.com/WhisperSystems/libsignal-protocol-javascript/master/dist/libsignal-protocol.js]
 
+
+[0]:https://signal.org/docs/specifications/x3dh/#introduction
+[1]:https://signal.org/docs/specifications/x3dh/#x3dh-parameters
+[2]:https://moderncrypto.org/mail-archive/curves/2015/000648.html?
 [3]:https://www.heise.de/netze/rfc/rfcs/rfc5903.shtml
 [4]:https://tools.ietf.org/html/rfc7748
 [5]:https://www.heise.de/netze/rfc/rfcs/rfc8031.shtml
@@ -156,5 +156,6 @@ A more in depth inspection of Elliptic Curves can be found in [RFC7748][4], [RFC
 [7]:https://fossil.net2o.de/net2o/wiki?name=curve25519
 [8]:http://cr.yp.to/papers.html#curve25519
 [9]:https://signal.org/docs/specifications/xeddsa/
+[10]:https://raw.githubusercontent.com/WhisperSystems/libsignal-protocol-javascript/master/dist/libsignal-protocol.js
 
 
