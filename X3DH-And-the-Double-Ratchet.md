@@ -87,7 +87,7 @@ A Specific implementation of RFC 5869 that only returns the first 3 32-byte chun
 
 ```
 
-From the result of the aforementioned KDF , the RootKey is set to masterKey/[0/], while the ChainKey is set to masterKey/[1/]. masterKey/[2/] is reserved to be used during encryption as its output is used as the encryption key for Libsignal's payload, and as such as the second or *next* chainKey. This can be seen by inspecting [libsignal-protocol.js][10] by looking for the encrypt function and seeking the "keys" array. The code will not be included here as to avoid cluttering the document.
+From the result of the aforementioned KDF , the RootKey is set to masterKey\[0\], while the ChainKey is set to masterKey\[1\]. masterKey\[2\] is reserved to be used during encryption as its output is used as the encryption key for Libsignal's payload, and as such as the second or *next* chainKey. This can be seen by inspecting [libsignal-protocol.js][10] by looking for the encrypt function and seeking the "keys" array. The code will not be included here as to avoid cluttering the document.
 
 ```
 session = {
