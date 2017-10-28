@@ -25,6 +25,7 @@ In this document we will present the project and explain how Omemo integrates wi
 | PreKey         | A KeyPair                                          |
 | RootKey        | A KeyPair derived from a shared secret             |
 | ChainKey       | A KeyPair derived from a RootKey                   |
+| MessageKey     | AES-256 Key used in AES-GCM                        |
 | Ephemeral Key  | A randomly generated KeyPair used in X3DH          |
 | KeyId          | an integer identifying a KeyPair                   |
 | RegistrationId | Registration ID required by Libsignal, an integer. |
