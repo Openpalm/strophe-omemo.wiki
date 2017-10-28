@@ -1,6 +1,6 @@
 A libsignal session is established by first using a session record from a retrieved Bundle. This record would choose one PreKey from the ones retrieved. For test purposes, it could also be generated on the fly locally.
 
-A session key is the result of [X3DH](https://signal.org/docs/specifications/x3dh/) exchange, we will go into more detail in upcoming chapters. For now it is enough to know that the initial session key is used to bootstrap the double ratchet, where through applying KDFs, a root-key and a message-key chain are seeded so they may be advanced as the session progresses. A visual representation in that chapter will make things more clear. We refer to this step as *priming the chains* as it is the first step in the X3DH exchange which is only completed on receiving the initial message, and the execution of a X3DH step on the receiver's end to establish a connection with a shared key on both ends.
+A session key is the result of an [X3DH](https://signal.org/docs/specifications/x3dh/) exchange, we will go into more detail in upcoming chapters. For now it is enough to know that the initial session key is used to bootstrap the double ratchet, where through applying KDFs, a RootKey and a ChainKey are seeded so they may be advanced as the session progresses. A visual representation in that chapter will make things more clear. We refer to this step as *priming the chains* as it is the first step in the X3DH exchange which is only completed on receiving the initial message, and the execution of a X3DH step on the receiver's end to establish a connection with a shared key on both ends.
  
 [0]:https://signal.org/docs/specifications/x3dh/
 
@@ -14,7 +14,7 @@ Before we go into programmatic details, a short description of the process:
 6. Recipient receives the libsignal message and decrypts it, completing session establishment.
 7. Double ratchet is ready to proceed.
 
-The first message that gets sent is a **PreKeyWhisperMessage** which includes the senders public key data, this includes the identity key and ephemeral key used, as well as the prekey Id of the recipient. Messages sent using the initial session cipher address object is constructed for the receiver is constructed from his bundle information.
+The first message that gets sent is a **PreKeyWhisperMessage** which includes the senders public key data, this includes the IdentityKey and ephemeral key used, as well as the PreKey Id of the recipient. Messages sent using the initial session cipher address object is constructed for the receiver is constructed from his bundle information.
 
 The initial session key is specified in the X3DH documentation which will be discussed in a later chapter.
 
