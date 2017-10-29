@@ -44,20 +44,29 @@ we assume a libsignal address was created, loaded, and that a libsignal SessionB
 X3DH is called by processV3, which is called by both SessionBuilder and decryptPreKeyWhisperMessage, we show here only an edited snippet that exemplifies X3DH:
 
 ```
+  // A check whether we're the initiator or not.
+  // to decide whether to use our ephemeral key, or their signedkey
   if (isInitiator) {
             ourSignedKey = ourEphemeralKey;
         } else {
             theirSignedPubKey = theirEphemeralPubKey;
         }
+        // A check if a onetime prekey was sent. 
+        // If yes: 160bytes for the shared key
+        // else: 128 bytes
         if (ourEphemeralKey === undefined || theirEphemeralPubKey === undefined) {
             sharedSecret = new Uint8Array(32 * 4);
         } else {
             sharedSecret = new Uint8Array(32 * 5);
         }
+        // X3DH called here
         return Promise.all([
             Internal.crypto.ECDHE(theirSignedPubKey, ourIdentityKey.privKey),
             Internal.crypto.ECDHE(theirIdentityPubKey, ourSignedKey.privKey),
             Internal.crypto.ECDHE(theirSignedPubKey, ourSignedKey.privKey)
+        // If we are the initiator, then ourEphemeral is always defined
+        // If theirEphemeralPubKey is defined, then they're supplying a one time key
+        // so we step into a fourth ECDH and concat it to the result
         ]).then(function(ecRes) {
             if (ourEphemeralKey !== undefined && theirEphemeralPubKey !== undefined) {
                 return Internal.crypto.ECDHE(
