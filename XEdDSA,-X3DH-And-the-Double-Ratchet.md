@@ -160,9 +160,13 @@ If we are not the initiators, then only book keeping information is set into the
 
 ### Signing and XEdDSA
 
-Before X3DH is initiated, the trustworthiness of the resceiver is checked by verifying their signedkey using their identitykey. Since the identityKey is involved as a key for ECDH, this means that the identityKey needs to be used in both session establishment, and signing.
+Before X3DH is initiated, the trustworthiness of the resceiver is checked by verifying their signedkey using their identitykey. Since the identityKey and the signedKey are involved as keys for ECDH, using them for both operations presents a challenge.
 
-Signing and ECDH keys were normally taken from two different curves, namely [X25519][12] and [ED25519][11]. In libsignal, only X25519 is used.
+Signing and ECDH keys were normally taken from two different curves, namely [X25519][12] and [ED25519][11]. In libsignal, only X25519 is used. X25519 is also known as a Montgomery curve, while ED25519 is known as an (twisted)Edwards curve.
+
+[XEdDSA][14] was developed to enable signing and verification with X25519 keys. This is achieved by converting points on X25519 to points on ED25519, and proceeding to sign and verify as specified by their respective RFCs.[11]
+
+XEdDSA and specified in great length in [Whispersystem's documentation][14].
 
 ### Theory links
 
@@ -183,5 +187,6 @@ A more in depth inspection of Elliptic Curves can be found in [RFC7748][4], [RFC
 [11]:https://tools.ietf.org/html/rfc8032
 [12]:https://tools.ietf.org/html/rfc7748
 [13]:https://raw.githubusercontent.com/WhisperSystems/libsignal-protocol-javascript/master/dist/libsignal-protocol.js
+[14]:https://signal.org/docs/specifications/xeddsa/
 
 
