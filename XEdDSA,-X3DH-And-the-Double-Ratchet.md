@@ -158,6 +158,12 @@ calculateSendingRatchet: function(session, remoteKey) {
 
 If we are not the initiators, then only book keeping information is set into the session object, and chain key material is derived using the function maybeStepRatchet().
 
+### Signing and XEdDSA
+
+Before X3DH is initiated, the trustworthiness of the resceiver is checked by verifying their signedkey using their identitykey. Since the identityKey is involved as a key for ECDH, this means that the identityKey needs to be used in both session establishment, and signing.
+
+Signing and ECDH keys were normally taken from two different curves, namely X25519 and [ED25519][11]. In libsignal, only X25519 is used.
+
 ### Theory links
 
 A more in depth inspection of Elliptic Curves can be found in [RFC7748][4], [RFC5903][3] and [RFC8031][5] and [Dan Bernstein's paper][8] mentioned above. For a better look at what the code does, please look at the [libsignal js file itself.][https://raw.githubusercontent.com/WhisperSystems/libsignal-protocol-javascript/master/dist/libsignal-protocol.js]
@@ -174,5 +180,6 @@ A more in depth inspection of Elliptic Curves can be found in [RFC7748][4], [RFC
 [8]:http://cr.yp.to/papers.html#curve25519
 [9]:https://signal.org/docs/specifications/xeddsa/
 [10]:https://raw.githubusercontent.com/WhisperSystems/libsignal-protocol-javascript/master/dist/libsignal-protocol.js
+[11]:https://tools.ietf.org/html/rfc8032
 
 
