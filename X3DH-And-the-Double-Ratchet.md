@@ -45,7 +45,9 @@ X3DH is called by processV3, which is called by both SessionBuilder and decryptP
 
 ```
   // A check whether we're the initiator or not.
-  // to decide whether to use our ephemeral key, or their signedkey
+  // to decide whether to use our ephemeral key
+  // else theirSignedPubKey is set to theirEphemeralPubKey
+  // which is either a Onetime Prekey, or their signedPubKey
   if (isInitiator) {
             ourSignedKey = ourEphemeralKey;
         } else {
@@ -65,10 +67,12 @@ X3DH is called by processV3, which is called by both SessionBuilder and decryptP
             Internal.crypto.ECDHE(theirIdentityPubKey, ourSignedKey.privKey),
             Internal.crypto.ECDHE(theirSignedPubKey, ourSignedKey.privKey)
         // If we are the initiator, then ourEphemeral is always defined
-        // If theirEphemeralPubKey is defined, then they're supplying a one time key
-        // so we step into a fourth ECDH and concat it to the result
+        // If theirEphemeralPubKey is defined, then they're supplying
+        // a one time key so we step into a fourth ECDH and
+        // concat it to the result
         ]).then(function(ecRes) {
-            if (ourEphemeralKey !== undefined && theirEphemeralPubKey !== undefined) {
+            if (ourEphemeralKey !== undefined && 
+                theirEphemeralPubKey !== undefined) {
                 return Internal.crypto.ECDHE(
                     theirEphemeralPubKey, ourEphemeralKey.privKey
                 ).then(function(ecRes4) {
@@ -76,15 +80,15 @@ X3DH is called by processV3, which is called by both SessionBuilder and decryptP
                 });
             }
 ```
-Upon inspection of the code, we see that a check is made to see who is performing the first step. If it's the sender, then the newly generated Ephemeral Key is set as ourSignedKey = ourEphemeralKey, and the process proceeds, otherwise it is set as theirSignedPubKey = theirEphemeralPubKey, assuming that it is has been passed in as a parameter.
+Upon inspection of the code, we see that a check is made to see who is performing the first step. If it's the sender, then the newly generated Ephemeral Key is set as ourSignedKey = ourEphemeralKey, and the process proceeds, otherwise we are a receiver which means our signedKey was used to establish the session, and they provide an ephemeral key, thus setting theirSignedPubKey = theirEphemeralPubKey.
 
-The buffers are instantiated, and ECDH is called. Later a check is made to see if a one-time PreKey is present, if it is, the extra step is taken. 
+The buffers are instantiated, and ECDH is called. Once the intial X3DH exchange id finished, a check is made to see if a one-time PreKey is present was provided, and if it is, the extra step is taken to end up with a 160Byte shared key, otherwise the shared key has 120Bytes.
 
 ### X3DH and the Double Ratchet. (Root Keys, Chain Keys)
 
-X3DH specifies a three way Deffie Hellman procedure. Libsignal goes on to derive a root key under which a message key chain is set, also referred to as the sending chain ratchet.
+X3DH specifies a three way Deffie Hellman procedure. Libsignal goes on to derive a root key under which a message key chain is set, reffered to in this document as the ChainKey, which is also referred to as the sending chain ratchet in the Whispersystems documentation.
 
-The resulting X3DH Shared Secret is passed on to an Key Derivation Function (KDF) which outputs three arrays each of length 32 bytes, and processed to derive a Root Key, Sending Key and a possible Receiving key if we are not the initiator:
+The resulting X3DH Shared Secret is passed on to an Key Derivation Function (HKDF) which outputs three arrays each of length 32 bytes, and processed to derive a Root Key, ChainKey and a possible Receiving key if we are not the initiator:
 
 ```
 masterKey = Internal.HKDF(sharedSecret.buffer, new ArrayBuffer(32), "WhisperText")
