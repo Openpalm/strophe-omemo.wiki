@@ -91,7 +91,7 @@ X3DH specifies a three way Deffie Hellman procedure. Libsignal goes on to derive
 
 The resulting X3DH Shared Secret is passed on to an Key Derivation Function (HKDF) which outputs three arrays each of length 32 bytes, and processed to derive a Root Key, ChainKey and a possible Receiving key if we are not the initiator:
 
-```
+``` javascript
 masterKey = Internal.HKDF(sharedSecret.buffer, new ArrayBuffer(32), "WhisperText")
 
 where HKDF: 
@@ -103,7 +103,7 @@ A Specific implementation of RFC 5869 that only returns the first 3 32-byte chun
 
 From the result of the aforementioned KDF , the RootKey is set to masterKey\[0\], while the ChainKey is set to masterKey\[1\]. masterKey\[2\] is reserved to be used during encryption as its output is used as the encryption key for Libsignal's payload, and as such as the second or *next* chainKey. This can be seen by inspecting [libsignal-protocol.js][10] by looking for the encrypt function and seeking the "keys" array. The code will not be included here as to avoid cluttering the document.
 
-```
+``` javascript
 session = {
        currentRatchet: {
            rootKey : masterKey[0],
@@ -131,7 +131,7 @@ calculateSendingRatchet() first looks at who's initiating, if it's us, then the 
 
 code:
 
-```
+``` javascript
 calculateSendingRatchet: function(session, remoteKey) {
       var ratchet = session.currentRatchet;
 
