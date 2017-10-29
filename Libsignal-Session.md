@@ -41,14 +41,16 @@ receiver.bundle =  {
 **Sender Constructs Address Object:**
 
 ``` javascript
-receiverAddress = new SignalProtocolAddress(receiver.jid, receiver.RegistrationId)
+receiverAddress = new SignalProtocolAddress(receiver.jid, 
+                                 receiver.RegistrationId)
 ```
 
 **Sender Instantiates Libsignal Object by calling SessionBuilder, proceeding to process the Record:**
 
 ``` javascript
 SenderSession = new libsignal.SessionBuilder(SenderStore, 
-                       receiverAddress).processPreKey(receiver.bundle)
+                                             receiverAddress)
+                                            .processPreKey(receiver.bundle)
 ```
 SenderStore is a local store populated with the Sender's own key. It's used to retrieve the sender's Identity and Signed Keys in order to perform an initial X3DH step that primes the process.
 
