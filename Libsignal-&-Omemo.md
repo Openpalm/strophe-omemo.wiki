@@ -6,7 +6,7 @@ In order to allow Omemo/libsignal to function, a Libsignal session has to be fir
                                                                                 
 ```
 0. Registration Id (registrationId)        
-1. IdentityKey (Identifier, keyPair) <-- in omemo's case, the identifier is the jid     
+1. IdentityKey (Identifier, keyPair) <-- in omemo's case, identifier = jid     
 2. SignedKey (keyPair, keyId, Signature)  
 3. PreKey (keyPair, keyId)                                
 ```                                                                             
