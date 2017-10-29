@@ -21,10 +21,10 @@ This could be an Omemo bundle from a PEP, in which case a single PreKey has to b
 
 ``` javascript
 
-receiver.jid = theirJid <-- Omemo message to="" field, or locally stored information.
+receiver.jid = theirJid <-- Omemo message to="" field, or locally stored.
 
 receiver.bundle =  {
-          RegistrationId: <-- RegistrationId in libsignal, Device Id in omemo
+          RegistrationId: <-- RegistrationId in libsignal, DeviceId in omemo
           IdentityKey: receiver.publicIdentityKey,
           SignedPreKey: {
             keyId     : receiver.publicSignedKey.keyId,
