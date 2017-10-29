@@ -71,7 +71,7 @@ Below is a JSON representation of the bundles:
 
 where:
    1. prekey[#] is the #-th preKey as saved in the store using 
-      the prefix 25519KeypreKey and suffice #. 
+      the prefix 25519KeypreKey and suffix #. 
    2. someKey.public is the pubKey field of a keyPair                     
  ```                        
 
