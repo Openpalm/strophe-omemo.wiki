@@ -92,7 +92,9 @@ X3DH specifies a three way Deffie Hellman procedure. Libsignal goes on to derive
 The resulting X3DH Shared Secret is passed on to an Key Derivation Function (HKDF) which outputs three arrays each of length 32 bytes, and processed to derive a Root Key, ChainKey and a possible Receiving key if we are not the initiator:
 
 ``` javascript
-masterKey = Internal.HKDF(sharedSecret.buffer, new ArrayBuffer(32), "WhisperText")
+masterKey = Internal.HKDF(sharedSecret.buffer,
+                          new ArrayBuffer(32),
+                          "WhisperText")
 
 where HKDF: 
 
