@@ -17,6 +17,7 @@ The first message that gets sent is a **PreKeyWhisperMessage** which includes th
 Psuedocode in JSON format for clarity:
 
 **Sender retrieves public record from a stored bundle (retrieved over XMPP or otherwise)**
+
 This could be an Omemo bundle from a PEP, in which case a single PreKey has to be chosen by whatever function is used to construct this *PreKey* public bundle.
 
 ``` javascript
