@@ -97,7 +97,8 @@ masterKey = Internal.HKDF(sharedSecret.buffer, new ArrayBuffer(32), "WhisperText
 where HKDF: 
 
 HKDF(input, salt, info): 
-A Specific implementation of RFC 5869 that only returns the first 3 32-byte chunks
+ A Specific implementation of RFC 5869 that 
+ only returns the first 3 32-byte chunks
 
 ```
 
