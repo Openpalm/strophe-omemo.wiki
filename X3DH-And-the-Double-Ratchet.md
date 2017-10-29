@@ -56,7 +56,8 @@ X3DH is called by processV3, which is called by both SessionBuilder and decryptP
         // A check if a onetime prekey was sent. 
         // If yes: 160bytes for the shared key
         // else: 128 bytes
-        if (ourEphemeralKey === undefined || theirEphemeralPubKey === undefined) {
+        if (ourEphemeralKey === undefined || 
+            theirEphemeralPubKey === undefined) {
             sharedSecret = new Uint8Array(32 * 4);
         } else {
             sharedSecret = new Uint8Array(32 * 5);
