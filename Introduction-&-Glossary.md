@@ -18,6 +18,7 @@ In this document we will present the project and explain how Omemo integrates wi
 +----------------+----------------------------------------------------+
 | KeyPair        | A 32/32 byte priv/pub curve25519-donna KeyPair     |
 | X3DH           | https://signal.org/docs/specifications/x3dh/       |
+| ECDH           | Elliptic Curve Deffie Hellman                      |
 | RootKey        | A KeyPair derived from a shared secret             |
 | Session Key    | Result of X3DH, shared secret or derived RootKey   |
 | KDF            | Key Derivation Function                            |
