@@ -6,16 +6,16 @@ Before implementing Omemo/Libsignal, a GCM helper Library was constructed. This 
 
 ``` javascript
 
-function serializeKey(CryptoKeyObject: CryptoKey)
+function serializeKey(CryptoKeyObject: CryptoKey) {}
          returns a String
 
-function restoreKey(k: String)
+function restoreKey(k: String) {}
          returns a CryptoKey
 
-function gettag(cipherText: ArrayBuffer, tagLength: Integer)
+function gettag(cipherText: ArrayBuffer, tagLength: Integer) {}
          returns an ArrayBuffer of length 16
 
-function encrypt(key: CryptoKey, text: String)
+function encrypt(key: CryptoKey, text: String) {}
          returns a tupel ( key:        CryptoKey,                          
                            cipherText: ArrayBuffer            
                            iv:         Uint8Array                     
@@ -23,7 +23,7 @@ function encrypt(key: CryptoKey, text: String)
                            tag:        ArrayBuffer)
 
 function decrypt(key: CryptoKey, cipherText: ArrayBuffer,
-                 iv: Uint8Array, aad: Uint8Array)
+                 iv: Uint8Array, aad: Uint8Array) {}
           returns an arrayBuffer
 
 var gcm = {                                                                
