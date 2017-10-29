@@ -43,7 +43,7 @@ we assume a libsignal address was created, loaded, and that a libsignal SessionB
 
 X3DH is called by processV3, which is called by both SessionBuilder and decryptPreKeyWhisperMessage, we show here only an edited and annotated snippet of the function:
 
-```
+``` javascript
   // A check whether we're the initiator or not.
   // to decide whether to use our ephemeral key
   // else theirSignedPubKey is set to theirEphemeralPubKey
