@@ -5,12 +5,13 @@
 | KeyPair        | A 32/32 byte priv/pub curve25519-donna KeyPair     |
 | X3DH           | https://signal.org/docs/specifications/x3dh/       |
 | ECDH           | Elliptic Curve Deffie Hellman                      |
+| XEdDSA         | Signing procedure using Deffie Hellman keys        |
 | RootKey        | A KeyPair derived from a shared secret             |
 | Session Key    | Result of X3DH, shared secret or derived RootKey   |
 | KDF            | Key Derivation Function                            |
 | IdentityKey    | A long term KeyPair used to authentication a device|
 | SignedKey      | A long term KeyPair used in authentication a device|
-| Signature      | The result of signing a *signed key with an Identity Key, XEdDSA output |
+| Signature      | The result of signing a *SignedKey* with an IdentityKey, XEdDSA output |
 | PreKey         | A KeyPair                                          |
 | ChainKey       | A KeyPair derived from a RootKey                   |
 | MessageKey     | AES-256 Key used in AES-GCM                        |
