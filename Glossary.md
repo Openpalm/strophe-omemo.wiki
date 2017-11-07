@@ -3,16 +3,17 @@
 |     Term       |                     Definition                     |
 |:----------------|:----------------------------------------------------|
 | KeyPair        | A 32/32 byte priv/pub curve25519-donna KeyPair     |
-| X3DH           | Extended Deffie Hellman, more at https://signal.org/docs/specifications/x3dh/       |
+| X3DH           | Extended Deffie Hellman, more at https://signal.org/docs/specifications/x3dh/ |
 | ECDH           | Elliptic Curve Deffie Hellman                      |
 | XEdDSA         | Signing procedure using Deffie Hellman keys        |
-| RootKey        | A KeyPair derived from a shared secret             |
+| RootKey        | A 32 byte key derived from a shared secret, used to derive the ChainKey |
+| ChainKey       | A 32 byte key derived from a RootKey secret, Used to encrypt/send decrypt/receive Libsignal messages       |
 | Session Key    | Result of X3DH, shared secret or derived RootKey   |
-| KDF            | Key Derivation Function                            |
+| KDF            | Key Derivation Function, Used in Libsignal to derive RootKeys and ChainKeys |
 | IdentityKey    | A long term KeyPair used to authentication a device|
 | SignedKey      | A long term KeyPair used in authentication a device|
 | Signature      | The result of signing a *SignedKey* with an IdentityKey, XEdDSA output |
-| PreKey         | A KeyPair                                          |
+| PreKey         | A KeyPair used in session instantiation, Ephemeral and Session Specific, deleted after use |
 | ChainKey       | A KeyPair derived from a RootKey                   |
 | MessageKey     | AES-256 Key used in AES-GCM                        |
 | Ephemeral Key  | A randomly generated KeyPair used in X3DH          |
@@ -20,7 +21,7 @@
 | RegistrationId | Registration ID required by Libsignal, an integer. |
 | DeviceID       | Device ID as specified in XEP 0384                 |
 | JID            | Jabber Identifier                                  |
-| A \|\| B         | A concatenation of byte sequences A and B.         |
+| A \|\| B       | A concatenation of byte sequences A and B.         |
 | Store          | A JSON object which is used to store keys          |
 | Bundle         | A record containing keys                           |
 | Public Bundle  | A record containing the public parts of keys       |
