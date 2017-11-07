@@ -20,7 +20,7 @@
 | RegistrationId | Registration ID required by Libsignal, an integer. |
 | DeviceID       | Device ID as specified in XEP 0384                 |
 | JID            | Jabber Identifier                                  |
-| A || B         | A concatenation of byte sequences A and B.         |
+| A \|\| B         | A concatenation of byte sequences A and B.         |
 | Store          | A JSON object which is used to store keys          |
 | Bundle         | A record containing keys                           |
 | Public Bundle  | A record containing the public parts of keys       |
