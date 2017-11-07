@@ -5,13 +5,9 @@
 | KeyPair        | A 32/32 byte priv/pub curve25519-donna KeyPair     |
 | X3DH           | Extended Deffie Hellman, more at https://signal.org/docs/specifications/x3dh/ |
 | ECDH           | Elliptic Curve Deffie Hellman                      |
-
 | XEdDSA         | Signing function using Deffie Hellman keys, more at https://signal.org/docs/specifications/xeddsa/        |
-
 | RootKey        | A 32 byte key derived from a shared secret, used to derive the ChainKey |
-
 | ChainKey       | A 32 byte key derived from a RootKey secret, Used to encrypt/send decrypt/receive Libsignal messages       |
-
 | Session Key    | Result of X3DH, shared secret                      |
 | KDF            | Key Derivation Function, Used in Libsignal to derive RootKeys and ChainKeys |
 | IdentityKey    | A long term KeyPair used to authentication a device|
