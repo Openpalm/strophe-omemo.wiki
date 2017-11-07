@@ -3,7 +3,7 @@
 |     Term       |                     Definition                     |
 |:----------------|:----------------------------------------------------|
 | KeyPair        | A 32/32 byte priv/pub curve25519-donna KeyPair     |
-| X3DH           | https://signal.org/docs/specifications/x3dh/       |
+| X3DH           | Extended Deffie Hellman, more at https://signal.org/docs/specifications/x3dh/       |
 | ECDH           | Elliptic Curve Deffie Hellman                      |
 | XEdDSA         | Signing procedure using Deffie Hellman keys        |
 | RootKey        | A KeyPair derived from a shared secret             |
